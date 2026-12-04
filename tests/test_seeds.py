@@ -48,6 +48,18 @@ class TestSeeds(unittest.TestCase):
         for e in mi:
             self.assertEqual(e["domain"], "model_inference")
 
+    def test_batch_files_merged(self):
+        """batches/*.json 的独立批次应被自动并入，且 batch_id 去重。"""
+        from seeds.loader import load_batch_files
+        batches = load_batch_files()
+        self.assertTrue(batches)
+        ids = [b["batch_id"] for b in self.reg.data["batches"]]
+        self.assertEqual(len(ids), len(set(ids)), "batch_id 重复")
+        for b in batches:
+            self.assertIn(b["batch_id"], ids)
+        seed_ids = [e["seed_id"] for e in self.reg.entries]
+        self.assertEqual(len(seed_ids), len(set(seed_ids)), "seed_id 重复")
+
 
 if __name__ == "__main__":
     unittest.main()
