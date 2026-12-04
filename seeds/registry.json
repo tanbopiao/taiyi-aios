@@ -282,6 +282,72 @@
           "statement_hash": "bc2dfb20bff8eda265bdbe91622b79bde359178acfae4a300fcaf21b6368e777"
         }
       ]
+    },
+    {
+      "batch_id": "SEED-BATCH-DDMETA-001",
+      "source": {
+        "kind": "capability-release",
+        "repo": "tanbopiao/due-diligence-meta",
+        "report": "v1.0.0 release @ 0b7335d7a2bf77fcacc2cc42991031404fac283c",
+        "snapshot": "2026-12-04",
+        "method": "GitHub 远端 release/commit 核验 + 自测通过 + 产物清单对账"
+      },
+      "entries": [
+        {
+          "seed_id": "SEED-DDMETA-001",
+          "domain": "tools_skills",
+          "kind": "fact",
+          "title": "尽调元法则三件套能力本体",
+          "confidence": "high",
+          "status": "pending-inservice-2026-12-04",
+          "evidence": "release v1.0.0；SDK/MCP/Skill/脱敏样本清单；pytest 自测通过",
+          "statement": "尽调元法则以纯标准库 SDK（dd_meta）、stdio MCP 服务（assess_due_diligence/get_rubric）与对外 Skill 规范三件套交付；输入三维信号与证据等级，输出三维得分、综合分、等级、封顶标记与处置建议。来源仓 tanbopiao/due-diligence-meta v1.0.0。",
+          "source": {
+            "kind": "capability-release",
+            "repo": "tanbopiao/due-diligence-meta",
+            "report": "v1.0.0 release @ 0b7335d7a2bf77fcacc2cc42991031404fac283c",
+            "snapshot": "2026-12-04",
+            "method": "GitHub 远端 release/commit 核验 + 自测通过 + 产物清单对账"
+          },
+          "statement_hash": "e6a24a638ed2b4097a220fe1bc398743150055f0786af29c832811d5b612ca01"
+        },
+        {
+          "seed_id": "SEED-DDMETA-002",
+          "domain": "trust_governance",
+          "kind": "rule",
+          "title": "三维核验与一票封顶口径",
+          "confidence": "high",
+          "status": "pending-inservice-2026-12-04",
+          "evidence": "模型常量与评估算子；一票封顶关键词清单",
+          "statement": "尽调按技术底座/技术团队/商业化三维核验，信号 strong/medium/weak/empty 配证据 verified/claim/unverified 折扣加权；授权/报价/合同/主体/注册/身份存疑等关键项未闭环时一票降档封顶 C，不预付、不签独家。",
+          "source": {
+            "kind": "capability-release",
+            "repo": "tanbopiao/due-diligence-meta",
+            "report": "v1.0.0 release @ 0b7335d7a2bf77fcacc2cc42991031404fac283c",
+            "snapshot": "2026-12-04",
+            "method": "GitHub 远端 release/commit 核验 + 自测通过 + 产物清单对账"
+          },
+          "statement_hash": "a56faae78b9504bc01effce39678bffa515ae087e05bd19d92ebeb74b0e896ba"
+        },
+        {
+          "seed_id": "SEED-DDMETA-003",
+          "domain": "output_delivery",
+          "kind": "fact",
+          "title": "尽调评估结果产出",
+          "confidence": "high",
+          "status": "pending-inservice-2026-12-04",
+          "evidence": "评估结果结构与边界免责口径",
+          "statement": "评估结果产出三维得分、综合分与综合等级、封顶标记与阻断项、未闭环项归集、处置建议；未检索到的信息保持缺口，不以推测填充，不构成投资/法律/商业决策背书。",
+          "source": {
+            "kind": "capability-release",
+            "repo": "tanbopiao/due-diligence-meta",
+            "report": "v1.0.0 release @ 0b7335d7a2bf77fcacc2cc42991031404fac283c",
+            "snapshot": "2026-12-04",
+            "method": "GitHub 远端 release/commit 核验 + 自测通过 + 产物清单对账"
+          },
+          "statement_hash": "b2bbdda98beda46335505ae9e245aaad0cc913b79588e3e4a99efefee4f8a744"
+        }
+      ]
     }
   ]
 }
