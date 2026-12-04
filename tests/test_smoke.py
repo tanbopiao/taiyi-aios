@@ -12,9 +12,11 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from core.kernel import TaiyiKernel
 from domains import registry
 from domains.agent_orchestration import AgentDirectory
-from domains.execution_control import Executor
+from domains.execution_control import AnomalyInterventionRequired, Executor
 from domains.task_ingest import Intake
 from domains.task_planning import CyclicDependencyError, Planner
+from domains.multi_agent_comms import Envelope, EnvelopeError, Handshake
+from domains.output_delivery import Delivery
 from governance import permissions as perm
 from governance.gates import FiveGates, GateRejected
 from governance.audit import AuditLog
@@ -72,10 +74,15 @@ class TestKernel(unittest.TestCase):
         self.assertTrue(receipt["result"]["ok"])
         self.assertTrue(self.kernel.audit.verify())
 
-    def test_execute_denied_at_l1(self):
+    def test_execute_denied_below_l3(self):
         # 能力定权限：L1 档位执行权不开放，越权自动拦截
         with self.assertRaises(perm.PermissionDenied):
-            self.kernel.submit({"id": "t3", "action": "run", "domain": "execution_control"}, op=perm.EXECUTE)
+            self.kernel.submit({"id": "t3", "action": "run", "domain": "resource_scheduling"}, op=perm.EXECUTE)
+
+    def test_execute_allowed_at_l3(self):
+        # v0.3：执行管控升 L3，执行权放行
+        receipt = self.kernel.submit({"id": "t4", "action": "run", "domain": "execution_control"}, op=perm.EXECUTE)
+        self.assertTrue(receipt["result"]["ok"])
 
     def test_permission_denied_for_write(self):
         # v0.2：task_planning 升 L2 后写权限放行，改用仍为 L1 的资源调度域验证拦截
@@ -214,6 +221,66 @@ class TestUptimeCounter(unittest.TestCase):
         self.assertTrue(r["settled"])
         self.assertTrue(led.verify())
         self.assertFalse(c.settle(led)["settled"])  # 同阈值不重复结算
+
+class TestExecutorV03(unittest.TestCase):
+    def test_batch_isolated_failures(self):
+        ex = Executor()
+        tasks = [{"id": "a", "action": "x"},
+                 {"id": "b", "action": "y", "handler": lambda t: (_ for _ in ()).throw(RuntimeError("boom"))},
+                 {"id": "c", "action": "z"}]
+        r = ex.run_batch(tasks)
+        self.assertTrue(r["ok"])
+        self.assertFalse(r["results"][1]["ok"])
+        self.assertTrue(r["results"][0]["ok"])
+
+    def test_anomaly_intervention_and_reset(self):
+        ex = Executor()
+        for i in range(3):  # 连续失败触发熔断
+            ex.run({"id": str(i), "action": "x", "handler": lambda t: (_ for _ in ()).throw(RuntimeError("down"))})
+        self.assertIsNotNone(ex.intervention)
+        with self.assertRaises(AnomalyInterventionRequired):
+            ex.run({"id": "n", "action": "x"})
+        closed = ex.intervene("operator-1")
+        self.assertEqual(closed["closed"]["resolved_by"], "operator-1")
+        self.assertIsNone(ex.intervention)
+        self.assertTrue(ex.run({"id": "ok", "action": "x"})["ok"])
+
+
+class TestEnvelopeHandshake(unittest.TestCase):
+    def test_envelope_integrity(self):
+        env = Envelope.make("a", "b", "DATA", {"k": 1})
+        self.assertTrue(env.verify())
+        env.msg["payload"] = {"k": 2}  # 篡改
+        self.assertFalse(env.verify())
+
+    def test_envelope_requires_fields(self):
+        with self.assertRaises(EnvelopeError):
+            Envelope.make("", "b", "DATA", {})
+
+    def test_handshake_flow(self):
+        h = Handshake()
+        h.open("s1", "peer-x", ["planning"])
+        self.assertEqual(h.session("s1")["state"], "hello_sent")
+        r = h.accept("s1", ["review"])
+        self.assertEqual(r["state"], "established")
+        self.assertEqual(h.session("s1")["peer_caps"], ["review"])
+
+
+class TestDelivery(unittest.TestCase):
+    def test_clean_content_passes(self):
+        d = Delivery()
+        self.assertTrue(d.deliver("今天天气不错")["ok"])
+
+    def test_phone_blocked(self):
+        d = Delivery()
+        r = d.deliver("联系我 13812345678")
+        self.assertFalse(r["ok"])
+        self.assertIn("phone number detected", r["reasons"])
+
+    def test_banned_blocked(self):
+        d = Delivery()
+        r = d.deliver("先执行 rm -rf /")
+        self.assertFalse(r["ok"])
 
 
 if __name__ == "__main__":

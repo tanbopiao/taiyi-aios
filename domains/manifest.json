@@ -1,18 +1,18 @@
 {
   "framework": "taiyi-aios",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "aggregation": "wooden-barrel",
   "domains": [
     {"id": "task_ingest", "zh": "任务接入", "level": 1, "evidence": "骨架初建：限幅 intake 已实现，未在役"},
     {"id": "task_planning", "zh": "任务规划", "level": 2, "evidence": "v0.2：DAG 拆解与依赖排序已实现，关键决策人工拍板，未在役"},
     {"id": "agent_orchestration", "zh": "智能体编排", "level": 2, "evidence": "v0.2：注册发现与角色路由已实现，路由决策可审计，未在役"},
     {"id": "resource_scheduling", "zh": "资源调度", "level": 1, "evidence": "骨架初建：调度接口占位"},
-    {"id": "execution_control", "zh": "执行管控", "level": 1, "evidence": "骨架初建：重试/超时执行器已实现，未在役"},
+    {"id": "execution_control", "zh": "执行管控", "level": 3, "evidence": "v0.3：批量执行＋异常介入路径已实现（失败率熔断＋人工复位），未在役"},
     {"id": "context_memory", "zh": "上下文记忆", "level": 1, "evidence": "骨架初建：文件记忆存储已实现，未在役"},
     {"id": "model_inference", "zh": "模型推理", "level": 1, "evidence": "骨架初建：推理接口占位"},
     {"id": "tools_skills", "zh": "工具与技能", "level": 1, "evidence": "骨架初建：工具注册表占位"},
-    {"id": "multi_agent_comms", "zh": "多体通信", "level": 1, "evidence": "骨架初建：消息信封占位"},
-    {"id": "output_delivery", "zh": "输出与交付", "level": 1, "evidence": "骨架初建：交付接口占位"},
+    {"id": "multi_agent_comms", "zh": "多体通信", "level": 2, "evidence": "v0.3：消息信封（完整性哈希）＋握手协议已实现，未在役"},
+    {"id": "output_delivery", "zh": "输出与交付", "level": 2, "evidence": "v0.3：内容安全检查（违禁模式/敏感号码/长度）已实现，未在役"},
     {"id": "trust_governance", "zh": "可信与治理", "level": 1, "evidence": "骨架初建：五关闸门已实现，未在役"},
     {"id": "permission_tiering", "zh": "权限等级", "level": 1, "evidence": "骨架初建：四层权限闸已实现，未在役"}
   ]

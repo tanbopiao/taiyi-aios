@@ -41,12 +41,14 @@ def get(domain_id: str):
 
 
 def wire_defaults(state_dir: str = None) -> None:
-    """把已实现的能力域接进注册表（v0.2 内置实现）。"""
+    """把已实现的能力域接进注册表（v0.3 内置实现）。"""
     import os
     from domains.execution_control import Executor
     from domains.task_ingest import Intake
     from domains.task_planning import Planner
     from domains.agent_orchestration import AgentDirectory
+    from domains.multi_agent_comms import Handshake
+    from domains.output_delivery import Delivery
     from domains.context_memory import MemoryStore
     from domains.trust_governance import GovernanceFacade
     from domains.permission_tiering import PermissionFacade
@@ -56,6 +58,8 @@ def wire_defaults(state_dir: str = None) -> None:
     register("task_ingest", Intake())
     register("task_planning", Planner())
     register("agent_orchestration", AgentDirectory())
+    register("multi_agent_comms", Handshake())
+    register("output_delivery", Delivery())
     register("context_memory", MemoryStore(os.path.join(state_dir, "memory.json")))
     register("trust_governance", GovernanceFacade())
     register("permission_tiering", PermissionFacade())
