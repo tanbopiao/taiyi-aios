@@ -284,68 +284,225 @@
       ]
     },
     {
-      "batch_id": "SEED-BATCH-DDMETA-001",
+      "batch_id": "SEED-BATCH-ZONGT-001",
       "source": {
-        "kind": "capability-release",
-        "repo": "tanbopiao/due-diligence-meta",
-        "report": "v1.0.0 release @ 0b7335d7a2bf77fcacc2cc42991031404fac283c",
+        "kind": "runtime-report",
+        "system": "ZONGYUAN-ROOT",
+        "node": "ZR-NODE-DC2E51C0",
+        "did": "DID-BR-000002",
         "snapshot": "2026-12-04",
-        "method": "GitHub 远端 release/commit 核验 + 自测通过 + 产物清单对账"
+        "method": "连续多轮元进化巡检与治理动作的现场回读（latest.json / VALUE-SCAN / 云端备份清单 / 脚本源码），只收可回放定位的结论"
       },
       "entries": [
         {
-          "seed_id": "SEED-DDMETA-001",
-          "domain": "tools_skills",
-          "kind": "fact",
-          "title": "尽调元法则三件套能力本体",
-          "confidence": "high",
-          "status": "pending-inservice-2026-12-04",
-          "evidence": "release v1.0.0；SDK/MCP/Skill/脱敏样本清单；pytest 自测通过",
-          "statement": "尽调元法则以纯标准库 SDK（dd_meta）、stdio MCP 服务（assess_due_diligence/get_rubric）与对外 Skill 规范三件套交付；输入三维信号与证据等级，输出三维得分、综合分、等级、封顶标记与处置建议。来源仓 tanbopiao/due-diligence-meta v1.0.0。",
-          "source": {
-            "kind": "capability-release",
-            "repo": "tanbopiao/due-diligence-meta",
-            "report": "v1.0.0 release @ 0b7335d7a2bf77fcacc2cc42991031404fac283c",
-            "snapshot": "2026-12-04",
-            "method": "GitHub 远端 release/commit 核验 + 自测通过 + 产物清单对账"
-          },
-          "statement_hash": "e6a24a638ed2b4097a220fe1bc398743150055f0786af29c832811d5b612ca01"
-        },
-        {
-          "seed_id": "SEED-DDMETA-002",
+          "seed_id": "SEED-ZONGT-001",
           "domain": "trust_governance",
           "kind": "rule",
-          "title": "三维核验与一票封顶口径",
+          "title": "哈希链挂账只登记不更正",
+          "statement": "巡检发现账本哈希与实际文件不符时，只在报告中登记三元组（被篡改文件、账本登记值、磁盘实际值），不自动回写文件、不自动改账本；更正权归云端裁决侧。",
           "confidence": "high",
-          "status": "pending-inservice-2026-12-04",
-          "evidence": "模型常量与评估算子；一票封顶关键词清单",
-          "statement": "尽调按技术底座/技术团队/商业化三维核验，信号 strong/medium/weak/empty 配证据 verified/claim/unverified 折扣加权；授权/报价/合同/主体/注册/身份存疑等关键项未闭环时一票降档封顶 C，不预付、不签独家。",
+          "status": "verified-2026-12-04",
+          "evidence": "06_云端中枢同步/truth_evolution/latest.json 的 detail.tamper_alerts[0]：key=LEDGER::LOCK-META-RULES-V1.4-20260929-001，ledger=1d5d4731…，actual=971b0058…",
           "source": {
-            "kind": "capability-release",
-            "repo": "tanbopiao/due-diligence-meta",
-            "report": "v1.0.0 release @ 0b7335d7a2bf77fcacc2cc42991031404fac283c",
-            "snapshot": "2026-12-04",
-            "method": "GitHub 远端 release/commit 核验 + 自测通过 + 产物清单对账"
+            "system": "ZONGYUAN-ROOT",
+            "file": "06_云端中枢同步/truth_evolution/latest.json"
           },
-          "statement_hash": "a56faae78b9504bc01effce39678bffa515ae087e05bd19d92ebeb74b0e896ba"
+          "statement_hash": "833a324ca8c48277aeef93d73f7989a1302e4ed11aeb467e988dfd21ff7ebacb"
         },
         {
-          "seed_id": "SEED-DDMETA-003",
-          "domain": "output_delivery",
-          "kind": "fact",
-          "title": "尽调评估结果产出",
+          "seed_id": "SEED-ZONGT-002",
+          "domain": "trust_governance",
+          "kind": "rule",
+          "title": "零变更轮次跳过上报",
+          "statement": "当轮无新增真值、无冲突、无提名的 IDLE 轮次，双通道上报整体跳过，只保留本地口径文件；跳过要写进回执字段，不能静默。",
           "confidence": "high",
-          "status": "pending-inservice-2026-12-04",
-          "evidence": "评估结果结构与边界免责口径",
-          "statement": "评估结果产出三维得分、综合分与综合等级、封顶标记与阻断项、未闭环项归集、处置建议；未检索到的信息保持缺口，不以推测填充，不构成投资/法律/商业决策背书。",
+          "status": "verified-2026-12-04",
+          "evidence": "latest.json 的 upload.skipped=\"idle round -> skip upload (最小额度)\"，S6_REPORT.posted=0",
           "source": {
-            "kind": "capability-release",
-            "repo": "tanbopiao/due-diligence-meta",
-            "report": "v1.0.0 release @ 0b7335d7a2bf77fcacc2cc42991031404fac283c",
-            "snapshot": "2026-12-04",
-            "method": "GitHub 远端 release/commit 核验 + 自测通过 + 产物清单对账"
+            "system": "ZONGYUAN-ROOT",
+            "file": "06_云端中枢同步/truth_evolution/latest.json"
           },
-          "statement_hash": "b2bbdda98beda46335505ae9e245aaad0cc913b79588e3e4a99efefee4f8a744"
+          "statement_hash": "e51ac1ea7c952767377090223c0016fe50367eb8c68badeefba89537fc7b4fbd"
+        },
+        {
+          "seed_id": "SEED-ZONGT-003",
+          "domain": "trust_governance",
+          "kind": "fact",
+          "title": "网关可见面不等于全量",
+          "statement": "2026-12-04T1042 云端真值镜像拉到 9,565 条、7,912 个唯一键，seq 跨 3–198,862；网关无历史分页与导出端点，最大可见面只是真值库的一个切片，引用总量时不能拿可见面当全量。",
+          "confidence": "high",
+          "status": "verified-2026-12-04",
+          "evidence": "06_云端中枢同步/cloud_full_backup/LATEST.json：records=9565、unique_keys=7912、seq_range=[3,198862]、coverage=最大可见面",
+          "source": {
+            "system": "ZONGYUAN-ROOT",
+            "file": "06_云端中枢同步/cloud_full_backup/LATEST.json"
+          },
+          "statement_hash": "dbb8fef5f93200850f9502cd750e44b2c08e806316a64d4645d790f58867af73"
+        },
+        {
+          "seed_id": "SEED-ZONGT-004",
+          "domain": "trust_governance",
+          "kind": "rule",
+          "title": "上报体 value 必须是对象",
+          "statement": "真值上报体固定为 {key, value}，value 必须是 JSON 对象；传标量会被客户端包成 {\"content\": str}，导致后续按 key 回读时结构与写入时不一致。",
+          "confidence": "high",
+          "status": "verified-2026-12-04",
+          "evidence": "07_代码与脚本/report_multi_v33.py 第 35–38 行：if not isinstance(value, dict): value = {\"content\": str(value)}",
+          "source": {
+            "system": "ZONGYUAN-ROOT",
+            "file": "07_代码与脚本/report_multi_v33.py"
+          },
+          "statement_hash": "1f722e6b5f697a2126a4cbf3049b1548a6449773b4515a7c0c788e6ef1bdf8b0"
+        },
+        {
+          "seed_id": "SEED-ZONGT-005",
+          "domain": "trust_governance",
+          "kind": "fact",
+          "title": "status 401 是鉴权门控不是故障",
+          "statement": "主通道 /api/status 不带 X-DID 头稳定返回 HTTP 401 {\"error\":\"unauthorized\"}；这是鉴权门控行为，判通道健康不能只看该端点，也不需要重试或修复。",
+          "confidence": "high",
+          "status": "verified-2026-12-04",
+          "evidence": "2026-12-04 多轮只读探测同一返回体；latest.json 仍正常产出、双通道配置不变",
+          "source": {
+            "system": "ZONGYUAN-ROOT",
+            "endpoint": "https://www.huodouai.com/api/status"
+          },
+          "statement_hash": "9a831802facd1fc68b2ed5e374fe2d06b80d0a15aab66a1985daaeaaebd4250f"
+        },
+        {
+          "seed_id": "SEED-ZONGT-006",
+          "domain": "context_memory",
+          "kind": "fact",
+          "title": "价值盘点四项口径与实测值",
+          "statement": "2026-12-04 盘点：记录 105、经验 57、真值索引 92、账本 31；经验密度 0.6196（57/92）、时序完整率 1.0（92/92）、锚点覆盖 0.2581（8/31）、复用率代理 0.3043（28/92，非真实命中）。",
+          "confidence": "medium",
+          "status": "verified-2026-12-04",
+          "evidence": "meta_truth/meta_evolution/distill/VALUE-SCAN-20261204.json 的 counts 与 metrics 字段；复用率为 count 派生 proxy",
+          "source": {
+            "system": "ZONGYUAN-ROOT",
+            "file": "meta_truth/meta_evolution/distill/VALUE-SCAN-20261204.json"
+          },
+          "statement_hash": "347589b7b46f8b954535b5248cc616952f595597a7795843e6ed52ceb6563353"
+        },
+        {
+          "seed_id": "SEED-ZONGT-007",
+          "domain": "trust_governance",
+          "kind": "rule",
+          "title": "采集缺失不得以空值判合规",
+          "statement": "指标缺采集源时记为 NOT_EVALUABLE 或 PARTIALLY_EVALUABLE，并写明缺哪个字段；既不能用空值判合格，也不能据此判不合格。",
+          "confidence": "high",
+          "status": "verified-2026-12-04",
+          "evidence": "VALUE-SCAN-20261204.json 的 not_evaluable：R5 缺 search_log → NOT_EVALUABLE；R6 缺 last_hit_at → PARTIALLY_EVALUABLE（reuse_ratio 由 count 派生）",
+          "source": {
+            "system": "ZONGYUAN-ROOT",
+            "file": "meta_truth/meta_evolution/distill/VALUE-SCAN-20261204.json"
+          },
+          "statement_hash": "3fded5112077bc9c81e5d78a4fcff544d147d4fcac37583bc644295c466e3fac"
+        },
+        {
+          "seed_id": "SEED-ZONGT-008",
+          "domain": "trust_governance",
+          "kind": "rule",
+          "title": "规则层准入三件套",
+          "statement": "候选进规则层必须同时给出 statement、可机检的 check 判定式、severity 与 violation_effect 及证据链；写不出判定式的不属规则层，不可证伪的不属公理层，两者都不得提交。",
+          "confidence": "high",
+          "status": "verified-2026-12-04",
+          "evidence": "hourly_meta_evolution_unified.sh 执行红线段（候选准入约束），同口径见 06_云端中枢同步/truth_evolution 各轮报告",
+          "source": {
+            "system": "ZONGYUAN-ROOT",
+            "file": "07_代码与脚本/evolution/hourly_meta_evolution_unified.sh"
+          },
+          "statement_hash": "538f790413728b0929ae61f1bd837ef5d99878497e1c7998c7a62243f0003d00"
+        },
+        {
+          "seed_id": "SEED-ZONGT-009",
+          "domain": "execution_control",
+          "kind": "rule",
+          "title": "定时任务单次拉取不重试",
+          "statement": "周期性巡检按最小额度执行：单次拉取、增量优先、缓存复用，失败快速跳过且不在同一 provider 上重试；重试会把偶发失败放大成额度消耗。",
+          "confidence": "high",
+          "status": "verified-2026-12-04",
+          "evidence": "任务既有约束与脚本 skip 分支；latest.json 中 upload/STAGE_W 的 skipped 字段即该策略的落点",
+          "source": {
+            "system": "ZONGYUAN-ROOT",
+            "file": "07_代码与脚本/evolution/hourly_meta_evolution_unified.sh"
+          },
+          "statement_hash": "fd43fb8fd067018487768c4bd6a43d8dacb584a5071182371213ce7e1dc2994a"
+        },
+        {
+          "seed_id": "SEED-ZONGT-010",
+          "domain": "permission_tiering",
+          "kind": "rule",
+          "title": "宪法与公理层只出提案不动手",
+          "statement": "L0/L1（元宪法、元公理级）变更只生成提案并标 requires_human_adjudication；禁止自动改写 meta-rules/*.md，禁止自动写 HASH-LEDGER.json、账本 seq 与注册表补登记，这些归云端裁决。",
+          "confidence": "high",
+          "status": "verified-2026-12-04",
+          "evidence": "元进化任务红线段；2026-12-04 各轮 latest.json 中 detail.actions=[]、promoted=[]，无规则文件写入",
+          "source": {
+            "system": "ZONGYUAN-ROOT",
+            "file": "07_代码与脚本/evolution/hourly_meta_evolution_unified.sh"
+          },
+          "statement_hash": "43b9bbf19cd65dafb50f3564f3c63cd192a2011309641637b6cedd5ba25711b5"
+        },
+        {
+          "seed_id": "SEED-ZONGT-011",
+          "domain": "tools_skills",
+          "kind": "fact",
+          "title": "旧巡检族已退役，勿复用",
+          "statement": "2026-11-08 起旧巡检族（heartbeat_failover.py、wear_central_patrol.py、patrol_datalake.sh、autonomy_patrol.py）整体归档至 05_历史归档/DEPRECATED-PATROL-20261108；唯一入口是 evolution/hourly_meta_evolution_unified.sh。并行复用旧脚本会重复写同一账本面。",
+          "confidence": "high",
+          "status": "verified-2026-12-04",
+          "evidence": "05_历史归档/DEPRECATED-PATROL-20261108/DEPRECATED-MANIFEST.json 清单与实际文件名一致",
+          "source": {
+            "system": "ZONGYUAN-ROOT",
+            "file": "05_历史归档/DEPRECATED-PATROL-20261108/DEPRECATED-MANIFEST.json"
+          },
+          "statement_hash": "15e98f3bd77fd81e2787e345c3db88a53842a3c4d58c2061c8885f93b6baaae5"
+        },
+        {
+          "seed_id": "SEED-ZONGT-012",
+          "domain": "multi_agent_comms",
+          "kind": "fact",
+          "title": "有派活链路但无名册",
+          "statement": "A2A 任务端点为 POST /a2a/task（匿名可达，返回 jsonrpc -32001 需鉴权）；/.well-known/agent-card.json 仅网关自述；/api/a2a/agents、/a2a/agents、/.well-known/agents.json 均 404。结论：能派活，但外部无法发现同网节点，发现面需另建目录端点。",
+          "confidence": "high",
+          "status": "verified-2026-12-04",
+          "evidence": "03_文档资产/审计/agent-dir-conformance-20261204.json 基线 C1/C2/C3/C5 FAIL、C9 PASS",
+          "source": {
+            "system": "ZONGYUAN-ROOT",
+            "file": "03_文档资产/审计/agent-dir-conformance-20261204.json"
+          },
+          "statement_hash": "e99c206540a793e3e2d9036e0f305955fe0c2ba6d406140961031c044ee7fb4a"
+        },
+        {
+          "seed_id": "SEED-ZONGT-013",
+          "domain": "model_inference",
+          "kind": "rule",
+          "title": "免费通道优先、超时即降级",
+          "statement": "模型通道按免费额度优先排序：modelscope 为主、glm-4-flash 兜底；主通道超时或断连立即切兜底，不在同一 provider 上重试，付费额度不作为默认路径。",
+          "confidence": "high",
+          "status": "verified-2026-12-04",
+          "evidence": "07_代码与脚本/automation/llm_bridge.py 第 5 行注释与 providers() 排序（ms 在前、glm 在后）",
+          "source": {
+            "system": "ZONGYUAN-ROOT",
+            "file": "07_代码与脚本/automation/llm_bridge.py"
+          },
+          "statement_hash": "cf91b78308335e386d5665ed5c647f036515f4923967441cb0384314a00b0ddf"
+        },
+        {
+          "seed_id": "SEED-ZONGT-014",
+          "domain": "output_delivery",
+          "kind": "rule",
+          "title": "对外展示只列可达平台",
+          "statement": "对外展示与分发平台限定为境内可达的魔搭、AtomGit、Gitee、GitHub 与自有官网；Hugging Face、Kaggle 等不可达平台不写入展示清单，避免对外链接大面积失效。",
+          "confidence": "high",
+          "status": "verified-2026-12-04",
+          "evidence": "体系对外展示清单与 auto_showcase_sync.sh 的平台枚举",
+          "source": {
+            "system": "ZONGYUAN-ROOT",
+            "file": "07_代码与脚本/automation/auto_showcase_sync.sh"
+          },
+          "statement_hash": "b005ada86446aa68b6e1ad25295901679e954d0bb54715df788d6d57d1b3f894"
         }
       ]
     }
