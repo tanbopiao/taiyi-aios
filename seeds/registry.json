@@ -287,9 +287,11 @@
       "batch_id": "SEED-BATCH-ZONGT-001",
       "source": {
         "kind": "runtime-report",
+        "repo": "ZONGYUAN-ROOT",
         "system": "ZONGYUAN-ROOT",
         "node": "ZR-NODE-DC2E51C0",
         "did": "DID-BR-000002",
+        "report": "ZONGYUAN-ROOT 自治体系运行卷宗（2026-12-04）",
         "snapshot": "2026-12-04",
         "method": "连续多轮元进化巡检与治理动作的现场回读（latest.json / VALUE-SCAN / 云端备份清单 / 脚本源码），只收可回放定位的结论"
       },
@@ -304,10 +306,10 @@
           "status": "verified-2026-12-04",
           "evidence": "06_云端中枢同步/truth_evolution/latest.json 的 detail.tamper_alerts[0]：key=LEDGER::LOCK-META-RULES-V1.4-20260929-001，ledger=1d5d4731…，actual=971b0058…",
           "source": {
-            "system": "ZONGYUAN-ROOT",
-            "file": "06_云端中枢同步/truth_evolution/latest.json"
+            "repo": "ZONGYUAN-ROOT",
+            "report": "06_云端中枢同步/truth_evolution/latest.json"
           },
-          "statement_hash": "833a324ca8c48277aeef93d73f7989a1302e4ed11aeb467e988dfd21ff7ebacb"
+          "statement_hash": "2d62965f15ccd0ea41a1819747bdde8a3a592cac8657552a4a5bdb3494d3e1c9"
         },
         {
           "seed_id": "SEED-ZONGT-002",
@@ -319,10 +321,10 @@
           "status": "verified-2026-12-04",
           "evidence": "latest.json 的 upload.skipped=\"idle round -> skip upload (最小额度)\"，S6_REPORT.posted=0",
           "source": {
-            "system": "ZONGYUAN-ROOT",
-            "file": "06_云端中枢同步/truth_evolution/latest.json"
+            "repo": "ZONGYUAN-ROOT",
+            "report": "06_云端中枢同步/truth_evolution/latest.json"
           },
-          "statement_hash": "e51ac1ea7c952767377090223c0016fe50367eb8c68badeefba89537fc7b4fbd"
+          "statement_hash": "9a73a305edb0689e78841d4d51b585fd467e31cd5b061d61924d3854141d5ffc"
         },
         {
           "seed_id": "SEED-ZONGT-003",
@@ -334,10 +336,10 @@
           "status": "verified-2026-12-04",
           "evidence": "06_云端中枢同步/cloud_full_backup/LATEST.json：records=9565、unique_keys=7912、seq_range=[3,198862]、coverage=最大可见面",
           "source": {
-            "system": "ZONGYUAN-ROOT",
-            "file": "06_云端中枢同步/cloud_full_backup/LATEST.json"
+            "repo": "ZONGYUAN-ROOT",
+            "report": "06_云端中枢同步/cloud_full_backup/LATEST.json"
           },
-          "statement_hash": "dbb8fef5f93200850f9502cd750e44b2c08e806316a64d4645d790f58867af73"
+          "statement_hash": "793ed6c86f1897c97d40e4deb7815d8962f9dd81302e16f43ed7aed298f6ccd7"
         },
         {
           "seed_id": "SEED-ZONGT-004",
@@ -349,10 +351,10 @@
           "status": "verified-2026-12-04",
           "evidence": "07_代码与脚本/report_multi_v33.py 第 35–38 行：if not isinstance(value, dict): value = {\"content\": str(value)}",
           "source": {
-            "system": "ZONGYUAN-ROOT",
-            "file": "07_代码与脚本/report_multi_v33.py"
+            "repo": "ZONGYUAN-ROOT",
+            "report": "07_代码与脚本/report_multi_v33.py"
           },
-          "statement_hash": "1f722e6b5f697a2126a4cbf3049b1548a6449773b4515a7c0c788e6ef1bdf8b0"
+          "statement_hash": "b952a616598ef6f277bbfe43a15ff833d4a9d4e8278151c9dd16fb2de27eda77"
         },
         {
           "seed_id": "SEED-ZONGT-005",
@@ -364,10 +366,10 @@
           "status": "verified-2026-12-04",
           "evidence": "2026-12-04 多轮只读探测同一返回体；latest.json 仍正常产出、双通道配置不变",
           "source": {
-            "system": "ZONGYUAN-ROOT",
-            "endpoint": "https://www.huodouai.com/api/status"
+            "repo": "ZONGYUAN-ROOT",
+            "report": "主通道 /api/status 探测记录（2026-12-04 多轮）"
           },
-          "statement_hash": "9a831802facd1fc68b2ed5e374fe2d06b80d0a15aab66a1985daaeaaebd4250f"
+          "statement_hash": "dd7262d1860574636935be2dabf0176eaf59c7aa6f92f45c841af27258e29546"
         },
         {
           "seed_id": "SEED-ZONGT-006",
@@ -379,10 +381,10 @@
           "status": "verified-2026-12-04",
           "evidence": "meta_truth/meta_evolution/distill/VALUE-SCAN-20261204.json 的 counts 与 metrics 字段；复用率为 count 派生 proxy",
           "source": {
-            "system": "ZONGYUAN-ROOT",
-            "file": "meta_truth/meta_evolution/distill/VALUE-SCAN-20261204.json"
+            "repo": "ZONGYUAN-ROOT",
+            "report": "meta_truth/meta_evolution/distill/VALUE-SCAN-20261204.json"
           },
-          "statement_hash": "347589b7b46f8b954535b5248cc616952f595597a7795843e6ed52ceb6563353"
+          "statement_hash": "45bcea4f6bbc79e39a01880a5aa092b629d1f3ec9a3a8cc30aa9c753541af665"
         },
         {
           "seed_id": "SEED-ZONGT-007",
@@ -394,10 +396,10 @@
           "status": "verified-2026-12-04",
           "evidence": "VALUE-SCAN-20261204.json 的 not_evaluable：R5 缺 search_log → NOT_EVALUABLE；R6 缺 last_hit_at → PARTIALLY_EVALUABLE（reuse_ratio 由 count 派生）",
           "source": {
-            "system": "ZONGYUAN-ROOT",
-            "file": "meta_truth/meta_evolution/distill/VALUE-SCAN-20261204.json"
+            "repo": "ZONGYUAN-ROOT",
+            "report": "meta_truth/meta_evolution/distill/VALUE-SCAN-20261204.json"
           },
-          "statement_hash": "3fded5112077bc9c81e5d78a4fcff544d147d4fcac37583bc644295c466e3fac"
+          "statement_hash": "823d4844698d7baca137ae5d68bb04f2a46a201481c14c8ae3f4254b1d34f8c1"
         },
         {
           "seed_id": "SEED-ZONGT-008",
@@ -409,10 +411,10 @@
           "status": "verified-2026-12-04",
           "evidence": "hourly_meta_evolution_unified.sh 执行红线段（候选准入约束），同口径见 06_云端中枢同步/truth_evolution 各轮报告",
           "source": {
-            "system": "ZONGYUAN-ROOT",
-            "file": "07_代码与脚本/evolution/hourly_meta_evolution_unified.sh"
+            "repo": "ZONGYUAN-ROOT",
+            "report": "07_代码与脚本/evolution/hourly_meta_evolution_unified.sh"
           },
-          "statement_hash": "538f790413728b0929ae61f1bd837ef5d99878497e1c7998c7a62243f0003d00"
+          "statement_hash": "d2e3004090cf53d8fa9b256179e2e7b40e9740ae0fc0adb3a1d9712effcf6488"
         },
         {
           "seed_id": "SEED-ZONGT-009",
@@ -424,10 +426,10 @@
           "status": "verified-2026-12-04",
           "evidence": "任务既有约束与脚本 skip 分支；latest.json 中 upload/STAGE_W 的 skipped 字段即该策略的落点",
           "source": {
-            "system": "ZONGYUAN-ROOT",
-            "file": "07_代码与脚本/evolution/hourly_meta_evolution_unified.sh"
+            "repo": "ZONGYUAN-ROOT",
+            "report": "07_代码与脚本/evolution/hourly_meta_evolution_unified.sh"
           },
-          "statement_hash": "fd43fb8fd067018487768c4bd6a43d8dacb584a5071182371213ce7e1dc2994a"
+          "statement_hash": "de0ee3a82c96d03ecccce5e66067643235866388296fc0c50e53924b0ed908ea"
         },
         {
           "seed_id": "SEED-ZONGT-010",
@@ -439,10 +441,10 @@
           "status": "verified-2026-12-04",
           "evidence": "元进化任务红线段；2026-12-04 各轮 latest.json 中 detail.actions=[]、promoted=[]，无规则文件写入",
           "source": {
-            "system": "ZONGYUAN-ROOT",
-            "file": "07_代码与脚本/evolution/hourly_meta_evolution_unified.sh"
+            "repo": "ZONGYUAN-ROOT",
+            "report": "07_代码与脚本/evolution/hourly_meta_evolution_unified.sh"
           },
-          "statement_hash": "43b9bbf19cd65dafb50f3564f3c63cd192a2011309641637b6cedd5ba25711b5"
+          "statement_hash": "19dd5ab87b725f1fe8e886cfddc8cbeaeac37aa8047c9f1fd5638a65906b7b2b"
         },
         {
           "seed_id": "SEED-ZONGT-011",
@@ -454,10 +456,10 @@
           "status": "verified-2026-12-04",
           "evidence": "05_历史归档/DEPRECATED-PATROL-20261108/DEPRECATED-MANIFEST.json 清单与实际文件名一致",
           "source": {
-            "system": "ZONGYUAN-ROOT",
-            "file": "05_历史归档/DEPRECATED-PATROL-20261108/DEPRECATED-MANIFEST.json"
+            "repo": "ZONGYUAN-ROOT",
+            "report": "05_历史归档/DEPRECATED-PATROL-20261108/DEPRECATED-MANIFEST.json"
           },
-          "statement_hash": "15e98f3bd77fd81e2787e345c3db88a53842a3c4d58c2061c8885f93b6baaae5"
+          "statement_hash": "42a902b8deba063d98af5c49e907fc199f155a0f37088d458fba402c93507f67"
         },
         {
           "seed_id": "SEED-ZONGT-012",
@@ -469,10 +471,10 @@
           "status": "verified-2026-12-04",
           "evidence": "03_文档资产/审计/agent-dir-conformance-20261204.json 基线 C1/C2/C3/C5 FAIL、C9 PASS",
           "source": {
-            "system": "ZONGYUAN-ROOT",
-            "file": "03_文档资产/审计/agent-dir-conformance-20261204.json"
+            "repo": "ZONGYUAN-ROOT",
+            "report": "03_文档资产/审计/agent-dir-conformance-20261204.json"
           },
-          "statement_hash": "e99c206540a793e3e2d9036e0f305955fe0c2ba6d406140961031c044ee7fb4a"
+          "statement_hash": "96b692d8eca35a64ca60ab5fe308bbbe7c7b6d769d5b6ebc8d5ad1cc0baf8ea3"
         },
         {
           "seed_id": "SEED-ZONGT-013",
@@ -484,10 +486,10 @@
           "status": "verified-2026-12-04",
           "evidence": "07_代码与脚本/automation/llm_bridge.py 第 5 行注释与 providers() 排序（ms 在前、glm 在后）",
           "source": {
-            "system": "ZONGYUAN-ROOT",
-            "file": "07_代码与脚本/automation/llm_bridge.py"
+            "repo": "ZONGYUAN-ROOT",
+            "report": "07_代码与脚本/automation/llm_bridge.py"
           },
-          "statement_hash": "cf91b78308335e386d5665ed5c647f036515f4923967441cb0384314a00b0ddf"
+          "statement_hash": "e9570d68cc601a609ab1ef2c2c811ab519aa21ce87444926e243a311a60e3f90"
         },
         {
           "seed_id": "SEED-ZONGT-014",
@@ -499,10 +501,10 @@
           "status": "verified-2026-12-04",
           "evidence": "体系对外展示清单与 auto_showcase_sync.sh 的平台枚举",
           "source": {
-            "system": "ZONGYUAN-ROOT",
-            "file": "07_代码与脚本/automation/auto_showcase_sync.sh"
+            "repo": "ZONGYUAN-ROOT",
+            "report": "07_代码与脚本/automation/auto_showcase_sync.sh"
           },
-          "statement_hash": "b005ada86446aa68b6e1ad25295901679e954d0bb54715df788d6d57d1b3f894"
+          "statement_hash": "494515c5c242fc7ce5bdf42da0e666d133fcc5b1aaa60430faa4be119cb8dbe8"
         }
       ]
     }
