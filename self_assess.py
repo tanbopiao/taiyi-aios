@@ -18,7 +18,7 @@ def main():
     args = ap.parse_args()
 
     m = registry.load(args.manifest)
-    print(f"太一 · AI操作系统基座  评级网格（聚合口径：木桶）")
+    print(f"太一 · AI OS 基座  评级网格（聚合口径：木桶）")
     print("-" * 64)
     for d in m.data["domains"]:
         info = level_info(d["level"])

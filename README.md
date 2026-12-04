@@ -1,4 +1,4 @@
-# 太一 · AI操作系统基座
+# 太一 · AI OS 基座
 
 智能体系统长大之后，往往是这样一幅图景：网关、记忆、台账、工具、各个作品仓各自成形，靠桥接和约定拼在一起——每个模块单看都能跑，合起来却没有一个统一的底座托住它们。房间越盖越多，梁和地基却一直是借来的。
 
@@ -41,7 +41,10 @@ python3 self_assess.py
 # 写入评级台账（快照）
 python3 self_assess.py --record
 
-# 跑测试
+# 跑测试（pytest 口径，47 项全绿为基线）
+python3 -m pytest tests/ -q
+
+# 或用标准库
 python3 -m unittest discover -s tests -v
 ```
 

@@ -1,16 +1,23 @@
 # 变更日志
 
-本文件记录太一 · AI操作系统基座的显著变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
+本文件记录太一 · AI OS 基座的显著变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
 ## [Unreleased]
 
 ### 新增
 
-- 种子层：接入尽调元法则三条、CFGPT/Intern 两批溯源种子 17 条，作为能力域演进的供给源。
+- 种子层：进化内核与全部 25 颗种子入主干（含信任进化闭环七节、方案稿补漏六节、进化纪律、ATH 工程化三段路线），作为能力域演进的供给源。
 - 文档：归档《太一语义层方案稿 v0.1》与《元能力提炼与基座投喂流程规范 v0.1》（TY-GF-001）。
 - 文档：RATING-SPEC 补注引用标准编号的发布/实施日期。
 - 社区标准件：变更日志、术语表、议题与 PR 模板。
+
+### 修订
+
+- 统一对外全称口径为「太一 · AI OS 基座」。
+- 修正进化内核文档字符串的种子引用指向（ROM DNA 级内核种子在 seed/rom-dna-core 分支）。
+- 忽略清单补 `.pytest_cache/`；README 快速开始补 pytest 复现口径。
+- SECURITY 支持版本表补 0.3.x。
 
 ## [0.3.1] - 2026-12-04
 
