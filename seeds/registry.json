@@ -1,0 +1,287 @@
+{
+  "framework": "taiyi-aios",
+  "version": "0.3.0",
+  "generated": "2026-12-04",
+  "note": "种子为经交叉核验后沉淀的稳定陈述：fact=实体/谱系/权限事实，rule=必须遵守的口径与红线。陈述可溯源，不收录未核验传言；快照类计数随时间变化，使用前复核。",
+  "batches": [
+    {
+      "batch_id": "SEED-BATCH-CFGPT-001",
+      "source": {
+        "kind": "provenance-report",
+        "repo": "TongjiFinLab/CFGPT",
+        "report": "CFGPT溯源深度分析.md",
+        "snapshot": "2026-12-04",
+        "method": "GitHub API 元数据 + README/论文口径对撞 + HF 权重实存核验 + 提交史与引用交叉"
+      },
+      "entries": [
+        {
+          "seed_id": "SEED-CFGPT-001",
+          "domain": "model_inference",
+          "kind": "fact",
+          "title": "CFGPT 三代基座谱系",
+          "statement": "CFGPT1 基座 InternLM-7B；CFGPT2 基座 InternLM2 7B/20B；CFGPT3 基座 Qwen3 8B/32B。三年三换基座，属在他人基座上的领域适配，无自研模型架构。",
+          "confidence": "high",
+          "status": "verified-2026-12-04",
+          "evidence": "报告二节；README 致谢 InternLM/Qwen/Firefly/FinGPT",
+          "source": {
+            "repo": "TongjiFinLab/CFGPT",
+            "report": "CFGPT溯源深度分析.md"
+          },
+          "statement_hash": "080de4ef04fea8018a10a389b4e8c0324e3b4cebf13dd10ed6c742d2fb9cde40"
+        },
+        {
+          "seed_id": "SEED-CFGPT-002",
+          "domain": "model_inference",
+          "kind": "fact",
+          "title": "CFGPT 权重可得性分级",
+          "statement": "CFGPT1 pt/LoRA/Full 三件套开放可加载；CFGPT2 HF 页面存在但下载量为 0；CFGPT3 仅训练代码、权重未放，其性能数字无法复核。",
+          "confidence": "high",
+          "status": "verified-2026-12-04",
+          "evidence": "报告七节；HF TongjiFinLab/CFGPT2-20B 模型卡",
+          "source": {
+            "repo": "TongjiFinLab/CFGPT",
+            "report": "CFGPT溯源深度分析.md"
+          },
+          "statement_hash": "6501244d6c3154ededcf77f808fff6616788f8e7011370a32dfd3d65828f9d82"
+        },
+        {
+          "seed_id": "SEED-CFGPT-003",
+          "domain": "context_memory",
+          "kind": "fact",
+          "title": "CFGPT 出身与维护状态",
+          "statement": "同济大学 TongjiFinLab 实验室子课题；团队主线为时序图神经网络+金融，CFGPT 是其 LLM 分支。2024-09 后沉寂约 21 个月，产业化资源转向 InternCF 线，本体退为学术存档。",
+          "confidence": "medium",
+          "status": "verified-2026-12-04",
+          "evidence": "报告一、三节；组织仓库清单与提交史",
+          "source": {
+            "repo": "TongjiFinLab/CFGPT",
+            "report": "CFGPT溯源深度分析.md"
+          },
+          "statement_hash": "4d6f9c36370ae352c63f13559974eca28900d3fb4285ee71ea359dd35b6fce2f"
+        },
+        {
+          "seed_id": "SEED-CFGPT-004",
+          "domain": "trust_governance",
+          "kind": "rule",
+          "title": "宣称语料规模 ≠ 实际训练规模",
+          "statement": "该项目宣称 1930 亿 token，实际预训练仅用 137 亿 token 子集（约 7%）。对外引用必须注明实际训练子集，不得把宣称规模写成模型见过的语料量。",
+          "confidence": "high",
+          "status": "verified-2026-12-04",
+          "evidence": "报告 5.1 三口径对撞表",
+          "source": {
+            "repo": "TongjiFinLab/CFGPT",
+            "report": "CFGPT溯源深度分析.md"
+          },
+          "statement_hash": "896909dfe99a9c9c31ff12e3dbf950eb680a8e39dba5ad306edea386dcdc4711"
+        },
+        {
+          "seed_id": "SEED-CFGPT-005",
+          "domain": "trust_governance",
+          "kind": "rule",
+          "title": "UGC 与付费墙语料权属红线",
+          "statement": "该语料 60.15% 为社交媒体 UGC、2.51% 为券商付费研报，README 无授权说明；数据不可用于商用模型，仅可作学术研究。",
+          "confidence": "high",
+          "status": "verified-2026-12-04",
+          "evidence": "报告 5.2 语料构成表",
+          "source": {
+            "repo": "TongjiFinLab/CFGPT",
+            "report": "CFGPT溯源深度分析.md"
+          },
+          "statement_hash": "39915bd5989780136ec4ae91265e5a549d7c67ef416ea51cb2b063cc3d0b25b7"
+        },
+        {
+          "seed_id": "SEED-CFGPT-006",
+          "domain": "output_delivery",
+          "kind": "rule",
+          "title": "自建基准自评须显式标注",
+          "statement": "自建基准同组自评必须显式标注“评估者=被评估者”；第三方基准表中如实让 GPT-4 排前属可信迹象，但不能替代独立复核。",
+          "confidence": "high",
+          "status": "verified-2026-12-04",
+          "evidence": "报告九节宣称核对表",
+          "source": {
+            "repo": "TongjiFinLab/CFGPT",
+            "report": "CFGPT溯源深度分析.md"
+          },
+          "statement_hash": "b42e0cc6db8a349c517055b07a75d360655cfe021a426ce53832a9b739307923"
+        },
+        {
+          "seed_id": "SEED-CFGPT-007",
+          "domain": "tools_skills",
+          "kind": "fact",
+          "title": "可复用的任务切分与 SFT 骨架",
+          "statement": "可复用结构：10 类任务切分（情感/摘要/风险/建议/事件/行业/公司/产品/考试/股价）；SFT 样例三段式 instruction/input/output；DeepSpeed 全参+LoRA 训练骨架可作本地微调起点，但仓库无测试、无 CI、无依赖锁文件。",
+          "confidence": "medium",
+          "status": "verified-2026-12-04",
+          "evidence": "报告六、十节",
+          "source": {
+            "repo": "TongjiFinLab/CFGPT",
+            "report": "CFGPT溯源深度分析.md"
+          },
+          "statement_hash": "1d3d138f1dbb916c6ff133099fd92a89120773d652ff85f1b21a72e80d258e0f"
+        },
+        {
+          "seed_id": "SEED-CFGPT-008",
+          "domain": "trust_governance",
+          "kind": "rule",
+          "title": "论文证据分级：preprint 不等于同行评议",
+          "statement": "主论文为 arXiv preprint（2309.10654），未见正式会议/期刊收录；续作 RA-CFGPT 进 Frontiers of Computer Science 18(5):185350, 2024，有同行评议。引用时按状态区分，不把 preprint 当已评议结论。",
+          "confidence": "medium",
+          "status": "verified-2026-12-04",
+          "evidence": "报告四节；OpenAlex 引用计数",
+          "source": {
+            "repo": "TongjiFinLab/CFGPT",
+            "report": "CFGPT溯源深度分析.md"
+          },
+          "statement_hash": "ab922ac6c118da8d278e2eb6cc38d03ec9218889580c729a48b2ba80aab3d131"
+        }
+      ]
+    },
+    {
+      "batch_id": "SEED-BATCH-INTERN-001",
+      "source": {
+        "kind": "provenance-report",
+        "org": "internlm / OpenGVLab",
+        "report": "书生Intern开源模型溯源报告.md",
+        "snapshot": "2026-12-04",
+        "method": "HF internlm 组织 141 条目 + OpenGVLab InternVL 100 条目枚举 + GitHub 65 仓库 + 官网论文线索交叉核对"
+      },
+      "entries": [
+        {
+          "seed_id": "SEED-INTERN-001",
+          "domain": "model_inference",
+          "kind": "fact",
+          "title": "书生四线分野",
+          "statement": "语言 InternLM（HF internlm 组织）、视觉 InternVL（权重在 OpenGVLab）、科学 Intern-S 系列、研究/决策/奖励件为四条不同线；名称“书生”覆盖多条线，选型先归线再选代。",
+          "confidence": "high",
+          "status": "verified-2026-12-04",
+          "evidence": "报告一节",
+          "source": {
+            "org": "internlm",
+            "report": "书生Intern开源模型溯源报告.md"
+          },
+          "statement_hash": "906c94428cad93fc11bfa6e960d1e19f85bf2d2cd228d41868849d7158387361"
+        },
+        {
+          "seed_id": "SEED-INTERN-002",
+          "domain": "model_inference",
+          "kind": "fact",
+          "title": "InternLM 语言四代谱系",
+          "statement": "v1（2023-07/09，7B/20B，自有协议）→ v2（2024-01，1.8B/7B/20B）→ v2.5（2024-06~08，7B 支持 1M 上下文，license=other）→ v3（2025-01-15，仅 8B-Instruct，Apache-2.0，4T tokens，深度思考模式）。",
+          "confidence": "high",
+          "status": "verified-2026-12-04",
+          "evidence": "报告 2.2；HF 卡片元数据",
+          "source": {
+            "org": "internlm",
+            "report": "书生Intern开源模型溯源报告.md"
+          },
+          "statement_hash": "23980e7af87305715ddb4c683239870d289d615691b870f7a5188b2c12f60130"
+        },
+        {
+          "seed_id": "SEED-INTERN-003",
+          "domain": "trust_governance",
+          "kind": "rule",
+          "title": "代码许可 ≠ 权重许可",
+          "statement": "v1 自有协议（商用需填表申请），v2/v2.5 为 other 须逐条读卡片；InternLM3-8B-Instruct、Intern-S1-Pro、Intern-Decision 为 Apache-2.0，Atria-Dawn-Preview 为 MIT。二次微调产物同时受基座协议约束，代码仓库许可不能替代权重许可。",
+          "confidence": "high",
+          "status": "verified-2026-12-04",
+          "evidence": "报告六节许可证溯源表",
+          "source": {
+            "org": "internlm",
+            "report": "书生Intern开源模型溯源报告.md"
+          },
+          "statement_hash": "d4802b5f98725164aa68c8abd7634bb858b9fd5a818e8273cd910f4d5746bdd8"
+        },
+        {
+          "seed_id": "SEED-INTERN-004",
+          "domain": "model_inference",
+          "kind": "fact",
+          "title": "选型快照（2026-12-04）",
+          "statement": "本地二次开发首选 InternLM3-8B-Instruct；图文理解选 InternVL3.5-8B / InternVL2_5-4B；继续预训练基座可选 InternLM2-base-7B/20B，商用前先核对 other 协议。下载计数为 HF 快照，随时间变化。",
+          "confidence": "medium",
+          "status": "verified-2026-12-04",
+          "evidence": "报告九节可用性判断",
+          "source": {
+            "org": "internlm",
+            "report": "书生Intern开源模型溯源报告.md"
+          },
+          "statement_hash": "6676b39d5ae7f7dbcdd53c651911ffc54aabb3637cf20e0b46623ff7419c298d"
+        },
+        {
+          "seed_id": "SEED-INTERN-005",
+          "domain": "trust_governance",
+          "kind": "rule",
+          "title": "量化副本/组件件/蒸馏件不计为独立基座",
+          "statement": "GGUF/AWQ/GPTQ/FP8/4bit/int8 是同一权重的量化副本；clip 编码器、reward 头、verifier 是组件件；DeepSeek/Llama/Qwen3-VL 上的蒸馏件是派生模型。三者都不计数为独立基座，选型只选本体再按推理栈选量化格式。",
+          "confidence": "high",
+          "status": "verified-2026-12-04",
+          "evidence": "报告五节计数口径",
+          "source": {
+            "org": "internlm",
+            "report": "书生Intern开源模型溯源报告.md"
+          },
+          "statement_hash": "7c41e10d2b9f656ee21d290c73076c2b009ad5ca35972b2be6d1664bb76033d9"
+        },
+        {
+          "seed_id": "SEED-INTERN-006",
+          "domain": "model_inference",
+          "kind": "fact",
+          "title": "InternVL 视觉线代际与热度",
+          "statement": "InternVL1.0/1.5 → 2.5（78B 为首个 MMMU 超 70% 的开源 MLLM）→ 3（2025-04-16）→ 3.5（2025-08-26，旗舰 241B-A28B MoE 激活 28B，MMMU 77.7）。InternVL2-1B 下载破百万，为生态最热一支。",
+          "confidence": "high",
+          "status": "verified-2026-12-04",
+          "evidence": "报告 3.1/3.2；OpenGVLab 清单",
+          "source": {
+            "org": "OpenGVLab",
+            "report": "书生Intern开源模型溯源报告.md"
+          },
+          "statement_hash": "3bf4738c77576de16c2aba0dfb56553fca2a2ec52f9421b4a23c584a4f271899"
+        },
+        {
+          "seed_id": "SEED-INTERN-007",
+          "domain": "context_memory",
+          "kind": "fact",
+          "title": "未开源清单",
+          "statement": "InternLM 万亿参数模型、Intern·Thinker、书生·济世 InternCF-GPT、部分 Preview 权重未开放；HF 清单中检索不到权重即按未开放处理，不据清单推断已闭源或已开放。",
+          "confidence": "high",
+          "status": "verified-2026-12-04",
+          "evidence": "报告八节",
+          "source": {
+            "org": "internlm",
+            "report": "书生Intern开源模型溯源报告.md"
+          },
+          "statement_hash": "89dec60c55f429a71729c88f312521cdfb2805aa432089be5bbe92fd7811cbf2"
+        },
+        {
+          "seed_id": "SEED-INTERN-008",
+          "domain": "trust_governance",
+          "kind": "rule",
+          "title": "基座血缘判定",
+          "statement": "InternLM 语言线自训（InternEvo 框架，非 Llama 衍生）；InternVL = InternViT 视觉编码器 + 挂载语言头；挂 DeepSeek/Llama/Qwen3-VL 的为派生件，受原基座协议约束。判血缘先查训练框架与挂载关系，不按名称推断。",
+          "confidence": "high",
+          "status": "verified-2026-12-04",
+          "evidence": "报告七节基座血缘表",
+          "source": {
+            "org": "internlm",
+            "report": "书生Intern开源模型溯源报告.md"
+          },
+          "statement_hash": "04b1676d2d2875c2b04bd85bbc3f9d5c5d87be4d8fd97810fc569353bfd809af"
+        },
+        {
+          "seed_id": "SEED-INTERN-009",
+          "domain": "tools_skills",
+          "kind": "fact",
+          "title": "奖励/评审模型的用途边界",
+          "statement": "POLAR/OREAL/CapRL/Visual-ERM/reward/verifier 属奖励或评审模型，只能作评测对齐与打分头参考，不直接面向对话；接入前先判角色，避免把奖励模型当聊天模型部署。",
+          "confidence": "high",
+          "status": "verified-2026-12-04",
+          "evidence": "报告 2.5、九节",
+          "source": {
+            "org": "internlm",
+            "report": "书生Intern开源模型溯源报告.md"
+          },
+          "statement_hash": "bc2dfb20bff8eda265bdbe91622b79bde359178acfae4a300fcaf21b6368e777"
+        }
+      ]
+    }
+  ]
+}
