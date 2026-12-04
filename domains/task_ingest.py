@@ -1,0 +1,19 @@
+"""任务接入：令牌桶限幅的 intake，超限拒绝。"""
+import time
+
+
+class Intake:
+    def __init__(self, rate_per_sec: float = 10.0, burst: int = 20):
+        self.rate = rate_per_sec
+        self.tokens = float(burst)
+        self.burst = burst
+        self.last = time.time()
+
+    def allow(self) -> bool:
+        now = time.time()
+        self.tokens = min(self.burst, self.tokens + (now - self.last) * self.rate)
+        self.last = now
+        if self.tokens >= 1:
+            self.tokens -= 1
+            return True
+        return False

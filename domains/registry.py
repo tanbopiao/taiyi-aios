@@ -1,0 +1,57 @@
+"""能力域注册表：12 域的唯一事实来源，档位与证据以 manifest 为准。"""
+import json
+import os
+
+DEFAULT_MANIFEST = os.path.join(os.path.dirname(__file__), "manifest.json")
+
+
+class Manifest:
+    def __init__(self, data: dict):
+        self.data = data
+        self._by_id = {d["id"]: d for d in data["domains"]}
+
+    def level_of(self, domain_id: str) -> int:
+        return self._by_id[domain_id]["level"]
+
+    def overall(self) -> int:
+        return min(d["level"] for d in self.data["domains"])
+
+    def weakest(self) -> list:
+        floor = self.overall()
+        return [d["id"] for d in self.data["domains"] if d["level"] == floor]
+
+
+def load(path: str = None) -> Manifest:
+    path = path or DEFAULT_MANIFEST
+    with open(path, "r", encoding="utf-8") as f:
+        return Manifest(json.load(f))
+
+
+_IMPL = {}
+
+
+def register(domain_id: str, impl):
+    _IMPL[domain_id] = impl
+
+
+def get(domain_id: str):
+    if domain_id not in _IMPL:
+        raise KeyError(f"domain not implemented: {domain_id}")
+    return _IMPL[domain_id]
+
+
+def wire_defaults(state_dir: str = None) -> None:
+    """把已实现的能力域接进注册表（v0.1 内置实现）。"""
+    import os
+    from domains.execution_control import Executor
+    from domains.task_ingest import Intake
+    from domains.context_memory import MemoryStore
+    from domains.trust_governance import GovernanceFacade
+    from domains.permission_tiering import PermissionFacade
+
+    state_dir = state_dir or os.path.join(os.path.dirname(__file__), "..", "ledger")
+    register("execution_control", Executor())
+    register("task_ingest", Intake())
+    register("context_memory", MemoryStore(os.path.join(state_dir, "memory.json")))
+    register("trust_governance", GovernanceFacade())
+    register("permission_tiering", PermissionFacade())
