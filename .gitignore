@@ -3,3 +3,4 @@ __pycache__/
 ledger/*.jsonl
 ledger/memory.json
 .DS_Store
+.nfs*

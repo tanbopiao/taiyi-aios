@@ -4,18 +4,22 @@ import os
 import shutil
 import sys
 import tempfile
+import time
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from core.kernel import TaiyiKernel
 from domains import registry
+from domains.agent_orchestration import AgentDirectory
 from domains.execution_control import Executor
 from domains.task_ingest import Intake
+from domains.task_planning import CyclicDependencyError, Planner
 from governance import permissions as perm
 from governance.gates import FiveGates, GateRejected
 from governance.audit import AuditLog
 from rating.ledger import RatingLedger
+from rating.uptime import InServiceCounter, THRESHOLD_DAYS
 
 
 class TestRating(unittest.TestCase):
@@ -74,8 +78,9 @@ class TestKernel(unittest.TestCase):
             self.kernel.submit({"id": "t3", "action": "run", "domain": "execution_control"}, op=perm.EXECUTE)
 
     def test_permission_denied_for_write(self):
+        # v0.2：task_planning 升 L2 后写权限放行，改用仍为 L1 的资源调度域验证拦截
         with self.assertRaises(perm.PermissionDenied):
-            self.kernel.submit({"id": "t2", "action": "write", "domain": "task_planning"}, op=perm.WRITE)
+            self.kernel.submit({"id": "t2", "action": "write", "domain": "resource_scheduling"}, op=perm.WRITE)
 
 
 class TestLedger(unittest.TestCase):
@@ -118,6 +123,97 @@ class TestExecutor(unittest.TestCase):
         r = ex.run({"id": "t", "action": "x", "handler": boom})
         self.assertFalse(r["ok"])
         self.assertEqual(calls["n"], 2)
+
+class TestPlanner(unittest.TestCase):
+    def test_dag_topo_order(self):
+        p = Planner()
+        plan = p.decompose("发布", [
+            {"id": "a", "title": "写稿"},
+            {"id": "b", "title": "审稿", "deps": ["a"]},
+            {"id": "c", "title": "发布", "deps": ["b"]},
+        ])
+        self.assertEqual(plan["order"], ["a", "b", "c"])
+
+    def test_cycle_rejected(self):
+        p = Planner()
+        with self.assertRaises(CyclicDependencyError):
+            p.decompose("x", [
+                {"id": "a", "deps": ["b"]},
+                {"id": "b", "deps": ["a"]},
+            ])
+
+    def test_key_decisions_flagged(self):
+        p = Planner()
+        p.decompose("x", [
+            {"id": "a", "key_decision": True},
+            {"id": "b"},
+        ])
+        self.assertEqual(p.key_decisions(), ["a"])
+
+    def test_unknown_dependency(self):
+        p = Planner()
+        with self.assertRaises(ValueError):
+            p.decompose("x", [{"id": "a", "deps": ["ghost"]}])
+
+
+class TestAgentDirectory(unittest.TestCase):
+    def test_register_discover_route(self):
+        d = AgentDirectory()
+        d.register("alpha", ["writer"])
+        d.register("beta", ["writer", "reviewer"])
+        self.assertEqual(d.discover("reviewer"), ["beta"])
+        r = d.route({"role": "writer", "action": "draft"})
+        self.assertEqual(r["agent"], "alpha")  # 同角色按 id 序取首
+        self.assertTrue(r["ok"])
+
+    def test_route_no_match(self):
+        d = AgentDirectory()
+        d.register("alpha", ["writer"])
+        r = d.route({"role": "ghost"})
+        self.assertFalse(r["ok"])
+
+    def test_duplicate_rejected(self):
+        d = AgentDirectory()
+        d.register("alpha", ["writer"])
+        with self.assertRaises(ValueError):
+            d.register("alpha", ["reviewer"])
+
+
+class TestUptimeCounter(unittest.TestCase):
+    def _counter(self, tmp, days_back):
+        path = os.path.join(tmp, "uptime.json")
+        c = InServiceCounter(path)
+        now = time.time()
+        for i in range(days_back, 0, -1):
+            c.heartbeat(ts=now - i * 86400)
+        c.heartbeat(ts=now)
+        return c
+
+    def test_consecutive_days(self):
+        c = self._counter(tempfile.mkdtemp(), 5)
+        self.assertEqual(c.consecutive_days(), 6)
+
+    def test_gap_breaks_streak(self):
+        tmp = tempfile.mkdtemp()
+        path = os.path.join(tmp, "uptime.json")
+        c = InServiceCounter(path)
+        now = time.time()
+        for i in (10, 9, 8, 0):  # 中间断档
+            c.heartbeat(ts=now - i * 86400)
+        self.assertEqual(c.consecutive_days(), 1)
+
+    def test_settle_below_threshold(self):
+        c = self._counter(tempfile.mkdtemp(), 3)
+        led = RatingLedger(os.path.join(tempfile.mkdtemp(), "r.jsonl"))
+        self.assertFalse(c.settle(led)["settled"])
+
+    def test_settle_at_threshold(self):
+        c = self._counter(tempfile.mkdtemp(), THRESHOLD_DAYS)
+        led = RatingLedger(os.path.join(tempfile.mkdtemp(), "r.jsonl"))
+        r = c.settle(led)
+        self.assertTrue(r["settled"])
+        self.assertTrue(led.verify())
+        self.assertFalse(c.settle(led)["settled"])  # 同阈值不重复结算
 
 
 if __name__ == "__main__":
