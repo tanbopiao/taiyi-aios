@@ -1,6 +1,6 @@
 {
   "framework": "taiyi-aios",
-  "version": "0.3.0",
+  "version": "0.3.2",
   "aggregation": "wooden-barrel",
   "domains": [
     {"id": "task_ingest", "zh": "任务接入", "level": 1, "evidence": "骨架初建：限幅 intake 已实现，未在役"},

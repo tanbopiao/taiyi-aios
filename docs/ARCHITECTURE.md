@@ -44,6 +44,6 @@ domains/     12 能力域（manifest.json + 实现/占位）
 governance/  闸门、权限、审计
 rating/      档位、网格、台账
 seeds/       核验过的稳定陈述种子（registry.json + 加载器 + 复核测试）
-ledger/      运行期台账与审计数据（gitignore）
+ledger/      评级台账 rating_ledger.json（入库，对外口径唯一来源）；运行期审计与快照（jsonl/memory，gitignore）
 tests/       冒烟测试
 ```

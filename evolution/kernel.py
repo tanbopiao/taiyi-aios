@@ -1,6 +1,6 @@
 """进化内核分身：太一基座的自进化循环。
 种子投喂制：全域真值 → 评审门预检 → 转译为种子 → 投喂进化 → 台账留痕。
-上层无论如何进化，都跳不出 ROM 基因预设框架（ROM DNA 级内核种子见 seed/rom-dna-core 分支）。"""
+上层无论如何进化，都跳不出 ROM 基因预设框架（ROM DNA 级内核种子已入主干：docs/seeds/SEED-ROM-DNA-CORE.md）。"""
 import os
 
 from evolution.ledger import EvolutionLedger

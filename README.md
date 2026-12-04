@@ -38,8 +38,10 @@
 # 自评：打印 12 域网格与整体档位
 python3 self_assess.py
 
-# 写入评级台账（快照）
+# 写入评级台账（快照；追加到 ledger/ratings.jsonl 运行期快照，gitignore）
 python3 self_assess.py --record
+# 注意：对外口径唯一来源是已归档的 ledger/rating_ledger.json（入库），
+# 与 --record 写入的运行期快照 ratings.jsonl 是两个文件，不混用。
 
 # 跑测试（pytest 口径，47 项全绿为基线）
 python3 -m pytest tests/ -q
