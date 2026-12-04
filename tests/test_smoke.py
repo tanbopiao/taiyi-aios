@@ -32,7 +32,7 @@ class TestRating(unittest.TestCase):
     def test_grid_wooden_barrel(self):
         m = registry.load()
         self.assertEqual(len(m.data["domains"]), 12)
-        self.assertEqual(m.overall(), 1)  # v0.1 全域 L1 起步
+        self.assertEqual(m.overall(), 1)  # v0.1 全域 A1 起步
         self.assertIn("task_ingest", m.weakest())
 
 
@@ -69,25 +69,35 @@ class TestKernel(unittest.TestCase):
         shutil.rmtree(self.tmp, ignore_errors=True)
 
     def test_end_to_end_task_read_op(self):
-        # L1 档位：读操作放行，全链留审计
+        # A1 档位：读操作放行，全链留审计
         receipt = self.kernel.submit({"id": "t1", "action": "echo", "domain": "execution_control"}, op=perm.READ)
         self.assertTrue(receipt["result"]["ok"])
         self.assertTrue(self.kernel.audit.verify())
 
-    def test_execute_denied_below_l3(self):
-        # 能力定权限：L1 档位执行权不开放，越权自动拦截
+    def test_execute_denied_below_a3(self):
+        # 能力定权限：A1 档位执行权不开放，越权自动拦截
         with self.assertRaises(perm.PermissionDenied):
             self.kernel.submit({"id": "t3", "action": "run", "domain": "resource_scheduling"}, op=perm.EXECUTE)
 
-    def test_execute_allowed_at_l3(self):
-        # v0.3：执行管控升 L3，执行权放行
+    def test_execute_allowed_at_a3(self):
+        # v0.3：执行管控升 A3，执行权放行
         receipt = self.kernel.submit({"id": "t4", "action": "run", "domain": "execution_control"}, op=perm.EXECUTE)
         self.assertTrue(receipt["result"]["ok"])
 
     def test_permission_denied_for_write(self):
-        # v0.2：task_planning 升 L2 后写权限放行，改用仍为 L1 的资源调度域验证拦截
+        # v0.2：task_planning 升 A2 后写权限放行，改用仍为 A1 的资源调度域验证拦截
         with self.assertRaises(perm.PermissionDenied):
             self.kernel.submit({"id": "t2", "action": "write", "domain": "resource_scheduling"}, op=perm.WRITE)
+
+    def test_unknown_domain_rejected(self):
+        # 不接受自报域名：manifest 中不存在的域直接拒绝
+        with self.assertRaises(ValueError):
+            self.kernel.submit({"id": "t5", "action": "run", "domain": "ghost_domain"}, op=perm.READ)
+
+    def test_facade_domain_not_executable(self):
+        # 门面域（task_ingest 只有 allow()）不承接任务执行，权限放行后仍明确拒绝
+        with self.assertRaises(ValueError):
+            self.kernel.submit({"id": "t6", "action": "echo", "domain": "task_ingest"}, op=perm.READ)
 
 
 class TestLedger(unittest.TestCase):

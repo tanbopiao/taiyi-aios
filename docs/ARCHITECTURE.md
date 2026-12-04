@@ -1,4 +1,4 @@
-# 架构（v0.1）
+# 架构（v0.3）
 
 ## 分层
 
@@ -9,15 +9,23 @@
 │ core/kernel.py  内核：接入→闸门→权限→执行→交付 │
 ├─────────────────────────────────────────────┤
 │ domains/  12 能力域（manifest 为唯一事实来源）  │
-│   已实现：task_ingest / execution_control /   │
-│   context_memory / trust_governance /         │
-│   permission_tiering        占位：其余 7 域    │
+│   功能实现：task_ingest / task_planning /     │
+│   agent_orchestration / execution_control /   │
+│   multi_agent_comms / output_delivery /       │
+│   context_memory            占位：其余 3 域    │
+│   （resource_scheduling / model_inference /   │
+│     tools_skills）                            │
 ├─────────────────────────────────────────────┤
 │ governance/  五关闸门 · 四层权限闸 · 审计日志    │
+│   （骨架级：链路贯通，规则为演示级）             │
 ├─────────────────────────────────────────────┤
 │ rating/  五档定义 · 网格聚合 · 链式评级台账      │
 └─────────────────────────────────────────────┘
 ```
+
+## 实现进度
+
+v0.3 已实现 9/12：7 个功能域（任务接入、任务规划、智能体编排、执行管控、多体通信、输出交付、上下文记忆）＋五关闸门与四层权限闸（骨架级，规则为演示级黑名单与固定档位映射）＋评级台账与自评 CLI；resource_scheduling、model_inference、tools_skills 为接口占位。
 
 ## 关键设计
 

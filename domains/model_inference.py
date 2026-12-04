@@ -1,4 +1,4 @@
-"""model inference 能力域：v0.1 接口占位，档位 L1。"""
+"""model inference 能力域：v0.1 接口占位，档位 A1。"""
 
 
 class Stub:

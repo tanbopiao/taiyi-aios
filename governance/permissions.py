@@ -5,7 +5,7 @@
 READ, WRITE, EXECUTE, APPROVE = "read", "write", "execute", "approve"
 OP_MIN_LEVEL = {READ: 1, WRITE: 2, EXECUTE: 3, APPROVE: 4}
 SENSITIVE_OPS = frozenset({APPROVE})
-MAX_LEVEL = 4  # 敏感操作要求最高档（L4 条件自治）
+MAX_LEVEL = 4  # 敏感操作要求最高档（A4 条件自治）
 
 
 class PermissionDenied(PermissionError):

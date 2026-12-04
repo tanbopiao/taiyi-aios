@@ -1,5 +1,5 @@
 """任务规划域（v0.2）：DAG 任务拆解与依赖排序。
-目标档位 L2——关键决策标记人工拍板，规划结果不自动执行。"""
+目标档位 A2——关键决策标记人工拍板，规划结果不自动执行。"""
 from collections import deque
 
 
@@ -12,7 +12,7 @@ class Planner:
 
     - decompose(goal, tasks)：tasks = [{"id","title","deps":[...],"key_decision":bool}]
     - topo_order()：拓扑排序，环即拒绝（CyclicDependencyError）
-    - key_decisions()：列出需人工拍板的关键决策（L2 语义：不自动执行）
+    - key_decisions()：列出需人工拍板的关键决策（A2 语义：不自动执行）
     """
 
     def __init__(self):

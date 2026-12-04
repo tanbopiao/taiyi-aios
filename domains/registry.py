@@ -13,6 +13,9 @@ class Manifest:
     def level_of(self, domain_id: str) -> int:
         return self._by_id[domain_id]["level"]
 
+    def has_domain(self, domain_id: str) -> bool:
+        return domain_id in self._by_id
+
     def overall(self) -> int:
         return min(d["level"] for d in self.data["domains"])
 
