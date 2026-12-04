@@ -64,6 +64,13 @@ v0.3：执行管控域升 A3（批量执行＋异常介入路径：失败率熔�
 
 见 [docs/ROADMAP.md](docs/ROADMAP.md)：按季度评级节奏推进，弱域优先；重大变更触发复评。
 
+## 文档
+
+- [变更日志](CHANGELOG.md)：各版本显著变更。
+- [术语表](docs/GLOSSARY.md)：项目隐喻与通用术语对照，新贡献者建议先读。
+- [评级规范](docs/RATING-SPEC.md)：12 能力域 × 自治五档的评级口径。
+- [架构说明](docs/ARCHITECTURE.md)：内核闭环与组件设计。
+
 ## 许可证
 
 Apache License 2.0
