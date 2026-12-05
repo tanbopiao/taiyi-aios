@@ -2,9 +2,25 @@
 from governance.gates import FiveGates
 
 
-class GovernanceFacade:
-    def __init__(self, audit=None):
-        self.gates = FiveGates(audit=audit)
+from governance import permissions as perm
 
-    def vet(self, task: dict, domain_level: int) -> dict:
-        return self.gates.run(task, domain_level)
+
+class GovernanceFacade:
+    """闸门门面。锚定仍是硬条件：没 boot 拿 receipt，vet 一律被拒。"""
+
+    def __init__(self, audit=None, state_dir: str = None):
+        self.audit = audit
+        self.state_dir = state_dir
+        self.gates = FiveGates(audit=audit, state_dir=state_dir)
+
+    def vet(self, task: dict, domain_level: int, op: str = perm.READ,
+            receipt: dict = None) -> dict:
+        return self.gates.run(task, domain_level, op=op, receipt=receipt)
+
+    def stats(self) -> dict:
+        """闸门放行/拒绝计数。"""
+        return self.gates.stats()
+
+    def records(self) -> list:
+        """审计台账条目快照，供复核回放；无审计句柄时返回空表。"""
+        return list(self.audit.entries) if self.audit is not None else []

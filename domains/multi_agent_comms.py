@@ -49,7 +49,10 @@ class Envelope:
                      m["ts"], m["nonce"]) == self.integrity
 
     def run(self, task: dict) -> dict:
-        return {"ok": True, "output": {"verified": self.verify(), "type": self.msg["type"]}}
+        """完整性失败即阻断：篡改信封不得进入下游。"""
+        if not self.verify():
+            raise EnvelopeError("integrity check failed: envelope tampered")
+        return {"ok": True, "output": {"verified": True, "type": self.msg["type"]}}
 
 
 class Handshake:

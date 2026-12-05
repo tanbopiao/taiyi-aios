@@ -1,6 +1,8 @@
 """执行管控域（v0.3）：重试/超时 + 批量执行 + 异常介入路径。
 目标档位 A3——自治执行，异常触发介入：失败率过阈即熔断，人工复位后恢复。"""
 import time
+from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import TimeoutError as FutureTimeout
 
 
 class AnomalyInterventionRequired(RuntimeError):
@@ -31,16 +33,35 @@ class Executor:
         if not callable(handler):
             return {"ok": True, "output": f"accepted: {task['action']}"}
         last = None
+        deadline = time.time() + self.timeout
+        attempt = 0
         for attempt in range(1, self.retries + 1):
+            if deadline - time.time() <= 0:
+                last = TimeoutError(f"task exceeded timeout {self.timeout}s")
+                break
             try:
-                start = time.time()
-                out = handler(task)
-                if time.time() - start > self.timeout:
-                    raise TimeoutError("handler exceeded timeout")
+                out = self._call_with_deadline(handler, task, deadline - time.time())
                 return {"ok": True, "output": out, "attempts": attempt}
             except Exception as exc:  # 异常触发介入路径
                 last = exc
-        return {"ok": False, "error": str(last), "attempts": self.retries}
+        return {"ok": False, "error": str(last), "attempts": attempt}
+
+    def _call_with_deadline(self, fn, task, remain: float):
+        """按剩余预算等待；到点即返回，不再等执行体跑完。
+
+        说明：线程无法被强杀，这里只保证“不再等待并按时判超时”；
+        需要硬中断时，domain 应改用子进程执行（不在本域默认实现内）。
+        """
+        if remain <= 0:
+            raise TimeoutError(f"task exceeded timeout {self.timeout}s")
+        pool = ThreadPoolExecutor(max_workers=1)
+        fut = pool.submit(fn, task)
+        try:
+            return fut.result(timeout=remain)
+        except FutureTimeout:
+            raise TimeoutError(f"task exceeded timeout {self.timeout}s")
+        finally:
+            pool.shutdown(wait=False)
 
     def _observe(self, ok: bool) -> None:
         self._results.append(ok)
