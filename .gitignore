@@ -5,3 +5,5 @@ ledger/memory.json
 .DS_Store
 .nfs*
 .pytest_cache/
+hub/*.db
+hub/hub.key

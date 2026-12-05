@@ -1,0 +1,27 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 单元 + 反向用例
+        run: python -m pytest -q
+      - name: 文档漂移闸（文档与代码双向一致）
+        run: python tools/doc_guard.py
+      - name: 红线断言（13 条不变量全跑）
+        run: python taiko.py invariants
+      - name: 中枢三灯（跨节点冲突裁决）
+        run: python -m pytest -q tests/test_hub.py
+      - name: 种子与评级台账完整性
+        run: |
+          python -c "from seeds import load_registry; r=load_registry(); assert r.verify()==[], r.verify(); print('seeds ok', len(r.entries))"
+          python -c "from rating.ledger import RatingLedger; l=RatingLedger('ledger/rating_ledger.json'); assert l.verify(); print('rating ok', len(l.entries))"
