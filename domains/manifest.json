@@ -13,7 +13,7 @@
     {"id": "tools_skills", "zh": "工具与技能", "level": 1, "evidence": "骨架初建：工具注册表占位"},
     {"id": "multi_agent_comms", "zh": "多体通信", "level": 2, "evidence": "v0.3：消息信封（完整性哈希）＋握手协议已实现，未在役"},
     {"id": "output_delivery", "zh": "输出与交付", "level": 2, "evidence": "v0.3：内容安全检查（违禁模式/敏感号码/长度）已实现，未在役"},
-    {"id": "trust_governance", "zh": "可信与治理", "level": 1, "evidence": "骨架初建：五关闸门已实现，未在役"},
+    {"id": "trust_governance", "zh": "可信与治理", "level": 1, "evidence": "v0.2：五关闸门拦截事件写入审计台账、禁词表可注入、配额放行/拒绝计数；逐域测试 8 项通过（tests/test_trust_governance.py），未在役"},
     {"id": "permission_tiering", "zh": "权限等级", "level": 1, "evidence": "骨架初建：四层权限闸已实现，未在役"}
   ]
 }
