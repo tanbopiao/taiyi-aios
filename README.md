@@ -1,5 +1,7 @@
 # 太一 · AI OS 基座
 
+> **Taiyi · AI OS Foundation** — an AI operating-system base built on a 12-capability-domain × 5-level autonomy rating framework. Capabilities define permissions; hash-chained rating ledgers keep every claim verifiable. Pure Python.
+
 智能体系统长大之后，往往是这样一幅图景：网关、记忆、台账、工具、各个作品仓各自成形，靠桥接和约定拼在一起——每个模块单看都能跑，合起来却没有一个统一的底座托住它们。房间越盖越多，梁和地基却一直是借来的。
 
 太一就是那块地基。它不是再多一个模块，而是把「嫁接」变成「融合」的接入面：
@@ -12,12 +14,20 @@
 
 以「12 能力域 × 自治五档」评级框架为骨架：能力域定覆盖面，自治程度定级，权限与能力联动。
 
+## 它跑起来是什么样
+
+评级自评四步流程的实际输出（12 域逐格评定、木桶定档、台账验链）：
+
+<p align="center">
+  <img src="docs/demo-self-assess.svg" alt="太一基座评级自评演示：12 能力域逐格评定，木桶 A1 定档，链式哈希台账校验通过" width="560">
+</p>
+
 ## 架构总览
 
 体系全景（五层 + 双桥接通道）：
 
 <p align="center">
-  <img src="docs/architecture-overview.svg" alt="火斗云智 AIOS 体系全景架构图：对外接口层（ATH/A2A）→ 工具层（MCP/技能包）→ 太一·AI OS 基座 → 云端双内核 → 璇玑总仓，侧挂种子投喂与审计互通" width="480">
+  <img src="docs/architecture-overview.svg" alt="太一 · AI OS 体系全景架构图：对外接口层（ATH/A2A）→ 工具层（MCP/技能包）→ 太一·AI OS 基座 → 云端双内核 → 璇玑总仓，侧挂种子投喂与审计互通" width="480">
 </p>
 
 基座运行级主链路：
