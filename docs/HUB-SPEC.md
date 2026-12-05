@@ -1,0 +1,1 @@
+open('/home/user/Doubao/chats/38438602859247618/taiyi-aios-fix/docs/HUB-SPEC.md',encoding='utf-8').read()
