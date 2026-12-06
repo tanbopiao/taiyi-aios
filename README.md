@@ -61,7 +61,7 @@ python3 self_assess.py --record
 # 注意：对外口径唯一来源是已归档的 ledger/rating_ledger.json（入库），
 # 与 --record 写入的运行期快照 ratings.jsonl 是两个文件，不混用。
 
-# 跑测试（pytest 口径，47 项全绿为基线）
+# 跑测试（pytest 口径，当前 56 项全绿为基线）
 python3 -m pytest tests/ -q
 
 # 或用标准库

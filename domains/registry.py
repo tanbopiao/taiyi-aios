@@ -33,13 +33,20 @@ def load(path: str = None) -> Manifest:
 _IMPL = {}
 
 
+class DomainNotRegistered(KeyError):
+    """请求了注册表中尚未实现的能力域。
+
+    继承 KeyError 以兼容既有 ``except KeyError`` 捕获；新代码应优先捕获本类型。
+    """
+
+
 def register(domain_id: str, impl):
     _IMPL[domain_id] = impl
 
 
 def get(domain_id: str):
     if domain_id not in _IMPL:
-        raise KeyError(f"domain not implemented: {domain_id}")
+        raise DomainNotRegistered(f"domain not implemented: {domain_id}")
     return _IMPL[domain_id]
 
 

@@ -35,6 +35,13 @@ class TestRating(unittest.TestCase):
         self.assertEqual(m.overall(), 1)  # v0.1 全域 A1 起步
         self.assertIn("task_ingest", m.weakest())
 
+    def test_unregistered_domain_raises_typed_error(self):
+        # 直连注册表取未实现域：抛明确类型，且仍兼容 KeyError 捕获
+        with self.assertRaises(registry.DomainNotRegistered):
+            registry.get("model_inference")
+        with self.assertRaises(KeyError):
+            registry.get("model_inference")
+
 
 class TestPermissions(unittest.TestCase):
     def test_check_blocks_low_level(self):
