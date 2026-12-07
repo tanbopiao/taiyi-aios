@@ -1,5 +1,7 @@
 # 太一 · AI OS 基座
 
+[中文](README.md) | English
+
 > **Taiyi · AI OS Foundation** — an AI operating-system base built on a 12-capability-domain × 5-level autonomy rating framework. Capabilities define permissions; hash-chained rating ledgers keep every claim verifiable. Pure Python.
 
 智能体系统长大之后，往往是这样一幅图景：网关、记忆、台账、工具、各个作品仓各自成形，靠桥接和约定拼在一起——每个模块单看都能跑，合起来却没有一个统一的底座托住它们。房间越盖越多，梁和地基却一直是借来的。
