@@ -1,7 +1,7 @@
 {
   "framework": "taiyi-aios",
-  "version": "0.3.0",
-  "generated": "2026-12-04",
+  "version": "0.3.1",
+  "generated": "2026-12-06",
   "note": "种子为经交叉核验后沉淀的稳定陈述：fact=实体/谱系/权限事实，rule=必须遵守的口径与红线。陈述可溯源，不收录未核验传言；快照类计数随时间变化，使用前复核。",
   "batches": [
     {
@@ -346,6 +346,146 @@
             "method": "GitHub 远端 release/commit 核验 + 自测通过 + 产物清单对账"
           },
           "statement_hash": "b2bbdda98beda46335505ae9e245aaad0cc913b79588e3e4a99efefee4f8a744"
+        }
+      ]
+    },
+    {
+      "batch_id": "SEED-BATCH-YUANSHU-OPS-001",
+      "source": {
+        "kind": "ops-verification",
+        "org": "zongyuan",
+        "report": "元枢事项进度台账 2026-12-06（projectId 2983183）",
+        "snapshot": "2026-12-06",
+        "method": "云端通道拨测 + 产线账本对账 + 内核接口实测"
+      },
+      "entries": [
+        {
+          "seed_id": "SEED-YUANSHU-001",
+          "domain": "model_inference",
+          "kind": "fact",
+          "title": "免费通道可用性快照（2026-12-06）",
+          "statement": "2026-12-06 拨测：agnes-3.0-flash 可用，为当前主力免费通道；智谱 glm-4.7-flash 可通但账号级限流（429），仅作备用；升腾两通道令牌失效（401，12-04 尚可用，恢复需人工续办令牌）；魔搭 API 余额不足不可调用。快照值，使用前复核。",
+          "confidence": "medium",
+          "status": "verified-2026-12-06",
+          "evidence": "台账 12-06 免费算力规划条；通道拨测回执",
+          "source": {
+            "kind": "ops-verification",
+            "org": "zongyuan",
+            "report": "元枢事项进度台账 2026-12-06（projectId 2983183）",
+            "snapshot": "2026-12-06",
+            "method": "云端通道拨测 + 产线账本对账 + 内核接口实测"
+          },
+          "statement_hash": "8c9a0454463cc219800b478f4fbe61510c7212e9ba37c76ecda7d3a5b37fb6cc"
+        },
+        {
+          "seed_id": "SEED-YUANSHU-002",
+          "domain": "model_inference",
+          "kind": "fact",
+          "title": "网关模型供给层级",
+          "statement": "网关内含 haiku/sonnet/opus 三档模型：haiku 用于低成本分镜，sonnet/opus 用于高质量分镜与评审。分镜换用 sonnet 级别后单条成本约升 20 倍，烧速从每小时几毛钱量级升至约 6.7 美元（12-06 实测）。",
+          "confidence": "high",
+          "status": "verified-2026-12-06",
+          "evidence": "台账 12-06 额度利用三招条；网关模型清单实测",
+          "source": {
+            "kind": "ops-verification",
+            "org": "zongyuan",
+            "report": "元枢事项进度台账 2026-12-06（projectId 2983183）",
+            "snapshot": "2026-12-06",
+            "method": "云端通道拨测 + 产线账本对账 + 内核接口实测"
+          },
+          "statement_hash": "20b00fcba62bcf7aff116e1bec96580e17daf24332dd1ac9e83448e12bb6c339"
+        },
+        {
+          "seed_id": "SEED-YUANSHU-003",
+          "domain": "model_inference",
+          "kind": "rule",
+          "title": "超长输出须控篇幅",
+          "statement": "网关对超长输出会中途掐断：资产炉单篇约 1500 字稳定，超长即断流。长文生成任务必须控制单次输出篇幅，需要长文时分段产出。",
+          "confidence": "high",
+          "status": "verified-2026-12-06",
+          "evidence": "台账 12-06 资产炉调短篇幅后恢复产出记录",
+          "source": {
+            "kind": "ops-verification",
+            "org": "zongyuan",
+            "report": "元枢事项进度台账 2026-12-06（projectId 2983183）",
+            "snapshot": "2026-12-06",
+            "method": "云端通道拨测 + 产线账本对账 + 内核接口实测"
+          },
+          "statement_hash": "4fd8dd4529aa946524ce75ae3fe3ec44c6eae8a1f2ca3a2674cbb4d0eb36069c"
+        },
+        {
+          "seed_id": "SEED-YUANSHU-004",
+          "domain": "execution_control",
+          "kind": "rule",
+          "title": "渲染段必须串行排队",
+          "statement": "渲染接口一次只能处理一个请求：多工人并发压入时，每单第二、三镜被挤掉，产线批量 FAIL。12-06 已为渲染段加排队锁并重启服务，验证最新一批 6 镜 5 过 1 真拒。新增工人不得绕过排队锁直连渲染。",
+          "confidence": "high",
+          "status": "verified-2026-12-06",
+          "evidence": "台账 12-06 评审裁决条；近 60 单 58 FAIL 归因记录",
+          "source": {
+            "kind": "ops-verification",
+            "org": "zongyuan",
+            "report": "元枢事项进度台账 2026-12-06（projectId 2983183）",
+            "snapshot": "2026-12-06",
+            "method": "云端通道拨测 + 产线账本对账 + 内核接口实测"
+          },
+          "statement_hash": "b513d1fad62990c564c386a39a1ec1af0cb57c5812157f867ed5dd1c92f9da3d"
+        },
+        {
+          "seed_id": "SEED-YUANSHU-005",
+          "domain": "agent_orchestration",
+          "kind": "fact",
+          "title": "元枢内核开放层接口面",
+          "statement": "云端 9311 端口为元枢内核标准化开放层（zr-kernel-api）：10 个 REST 接口（挂载、自检、进化、状态、记忆读写、同源校验、本体查询、神经激活等），无钥匙访问返回 401，限流每分钟 120 次；状态接口十二维、128 算子在线；本体图谱已含器物、遗物资产条目（2026-12-06 实测）。",
+          "confidence": "high",
+          "status": "verified-2026-12-06",
+          "evidence": "台账 12-06 内核 API 盘点条；9311 端口实测回执",
+          "source": {
+            "kind": "ops-verification",
+            "org": "zongyuan",
+            "report": "元枢事项进度台账 2026-12-06（projectId 2983183）",
+            "snapshot": "2026-12-06",
+            "method": "云端通道拨测 + 产线账本对账 + 内核接口实测",
+            "repo": "local/zr-kernel-api"
+          },
+          "statement_hash": "c7fc5902b9971d2be55534c4b934e07986efcd4e6aa143942279a08ab89ffe03"
+        },
+        {
+          "seed_id": "SEED-YUANSHU-006",
+          "domain": "resource_scheduling",
+          "kind": "fact",
+          "title": "烧速与额度消化快照（2026-12-06）",
+          "statement": "4 路配置（2 视频工人＋2 资产炉）实测烧速约 13 美元/小时；奇绩通道剩约 163 美元、蒲客松约 200 美元，合计约 360 美元可在到期前消化，烧干后自动停不空转。奇绩接口有效期字段显示 12-13 23:30，脚本仍按 12-09 00:00 保守切换。快照值，使用前复核。",
+          "confidence": "medium",
+          "status": "verified-2026-12-06",
+          "evidence": "台账 12-06 消化上限测算条；网关额度接口回执",
+          "source": {
+            "kind": "ops-verification",
+            "org": "zongyuan",
+            "report": "元枢事项进度台账 2026-12-06（projectId 2983183）",
+            "snapshot": "2026-12-06",
+            "method": "云端通道拨测 + 产线账本对账 + 内核接口实测"
+          },
+          "statement_hash": "ec1bb0116aec928cc24f914c32f534837f08209adc4f3bf5db5eb22d1ff17407"
+        },
+        {
+          "seed_id": "SEED-YUANSHU-007",
+          "domain": "context_memory",
+          "kind": "fact",
+          "title": "昆仑洞天短剧资产库",
+          "statement": "魔搭数据集仓 kunlun-drama-lake（modelscope.cn/datasets/zongyuantan/kunlun-drama-lake）已建成，成片视频批量入湖（12-06 快照 89/207，中断自动续传）；访问令牌仅存服务器密钥目录，不入任何记录与仓库。",
+          "confidence": "medium",
+          "status": "verified-2026-12-06",
+          "evidence": "台账 12-06 数据湖建成条；魔挽数据集页",
+          "source": {
+            "kind": "ops-verification",
+            "org": "zongyuan",
+            "report": "元枢事项进度台账 2026-12-06（projectId 2983183）",
+            "snapshot": "2026-12-06",
+            "method": "云端通道拨测 + 产线账本对账 + 内核接口实测",
+            "repo": "zongyuantan/kunlun-drama-lake"
+          },
+          "statement_hash": "9f2ace81e80a9aee0b4640dd97582ff3bf83b673f9cc1b2744a54f0f9f713c3a"
         }
       ]
     }
