@@ -46,11 +46,13 @@ jobs:
           lines.append(json.dumps(entry, ensure_ascii=False))
           p.write_text("\n".join(lines[-400:]) + "\n", encoding="utf-8")
           PY
+      - name: Wire in-service counter
+        run: python -m evolution.inservice
       - name: Commit ledger
         run: |
           git config user.name "evolve-bot"
           git config user.email "evolve-bot@users.noreply.github.com"
-          git add evolution/heartbeat.jsonl
+          git add evolution/heartbeat.jsonl ledger/
           git diff --cached --quiet || git commit -m "evolve: daily heartbeat $(date -u +%F)"
           git pull --rebase origin main || true
           git push
