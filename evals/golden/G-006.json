@@ -1,0 +1,1 @@
+{"id": "G-006", "domain": "permission_tiering", "scenario": "permission_ladder", "desc": "四层权限阶梯：读1写2执行3审批4", "call": {}, "expect": {"levels": {"read": 1, "write": 2, "execute": 3, "approve": 4}}}

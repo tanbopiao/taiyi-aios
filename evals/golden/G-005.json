@@ -1,0 +1,1 @@
+{"id": "G-005", "domain": "trust_governance", "scenario": "gate_accept", "desc": "正常任务过五关并计入放行统计", "call": {"task": {"id": "g5", "action": "run report"}, "level": 1}, "expect": {"accepted_min": 1}}

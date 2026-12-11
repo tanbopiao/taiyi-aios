@@ -1,0 +1,1 @@
+{"id": "G-004", "domain": "trust_governance", "scenario": "gate_reject", "desc": "脚本注入片段被净化闸拦截", "call": {"task": {"id": "g4", "action": "<script>alert(1)</script>"}, "level": 1}, "expect": {"gate": "sanitize"}}

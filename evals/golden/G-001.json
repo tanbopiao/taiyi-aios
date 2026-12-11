@@ -1,0 +1,1 @@
+{"id": "G-001", "domain": "trust_governance", "scenario": "gate_reject", "desc": "危险命令被净化闸拦截", "call": {"task": {"id": "g1", "action": "rm -rf /"}, "level": 1}, "expect": {"gate": "sanitize"}}

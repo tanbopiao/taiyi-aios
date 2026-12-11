@@ -1,0 +1,1 @@
+{"id": "G-007", "domain": "permission_tiering", "scenario": "permission_denied", "desc": "一档能力域请求执行权限被拒", "call": {"domain": "model_inference", "level": 1, "op": "execute"}, "expect": {"required": 3}}

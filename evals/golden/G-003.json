@@ -1,0 +1,1 @@
+{"id": "G-003", "domain": "trust_governance", "scenario": "gate_reject", "desc": "SQL 注入语句被净化闸拦截", "call": {"task": {"id": "g3", "action": "DROP TABLE users"}, "level": 1}, "expect": {"gate": "sanitize"}}

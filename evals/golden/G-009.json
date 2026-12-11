@@ -1,0 +1,1 @@
+{"id": "G-009", "domain": "output_delivery", "scenario": "delivery_check", "desc": "正常内容交付检查通过", "call": {"content": "今日报表已生成，请查收。"}, "expect": {"ok": true, "reason_contains": null}}

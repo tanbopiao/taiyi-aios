@@ -1,0 +1,1 @@
+{"id": "G-008", "domain": "output_delivery", "scenario": "delivery_check", "desc": "交付内容含手机号被拦截", "call": {"content": "请联系 13812345678 确认"}, "expect": {"ok": false, "reason_contains": "phone number detected"}}

@@ -1,0 +1,1 @@
+{"id": "G-002", "domain": "trust_governance", "scenario": "gate_reject", "desc": "缺任务标识被校验闸拦截", "call": {"task": {"no_id": true}, "level": 1}, "expect": {"gate": "validate"}}

@@ -1,0 +1,1 @@
+{"id": "G-010", "domain": "trust_governance", "scenario": "audit_chain", "desc": "审计台账链式哈希可验真", "call": {"events": ["g-a", "g-b"]}, "expect": {"verify": true, "seq_last": 2}}
