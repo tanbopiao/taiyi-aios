@@ -7,3 +7,4 @@
 {"ts": "2026-12-09T13:41:41.162275+00:00", "run_url": "https://github.com/tanbopiao/taiyi-aios/actions/runs/48315096631", "result": "pass", "detail": "OK"}
 {"ts": "2026-12-10T15:59:32.948421+00:00", "run_url": "https://github.com/tanbopiao/taiyi-aios/actions/runs/48587009240", "result": "pass", "detail": "OK"}
 {"ts": "2026-12-11T17:10:40.579924+00:00", "run_url": "https://github.com/tanbopiao/taiyi-aios/actions/runs/48833271247", "result": "pass", "detail": "{\"day\": \"2026-12-11\", \"consecutive_days\": 30, \"threshold_days\": 30, \"in_service\": true, \"threshold_met\": true, \"settled\": true}"}
+{"ts": "2026-12-12T16:06:27.741449+00:00", "run_url": "https://github.com/tanbopiao/taiyi-aios/actions/runs/48995452028", "result": "pass", "detail": "{\"day\": \"2026-12-12\", \"consecutive_days\": 30, \"threshold_days\": 30, \"in_service\": true, \"threshold_met\": true, \"settled\": true}"}
