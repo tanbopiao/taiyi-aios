@@ -4,6 +4,7 @@
 
 > **Taiyi · AI OS Foundation** — an AI operating-system base built on a 12-capability-domain × 5-level autonomy rating framework. Capabilities define permissions; hash-chained rating ledgers keep every claim verifiable. Pure Python.
 
+> 保存网络锚点：[github.com/tanbopiao](https://github.com/tanbopiao)（网络枢纽）· [huodouai.com](https://huodouai.com)（维护者站点）· 对齐收编网络装修标准
 智能体系统长大之后，往往是这样一幅图景：网关、记忆、台账、工具、各个作品仓各自成形，靠桥接和约定拼在一起——每个模块单看都能跑，合起来却没有一个统一的底座托住它们。房间越盖越多，梁和地基却一直是借来的。
 
 太一就是那块地基。它不是再多一个模块，而是把「嫁接」变成「融合」的接入面：
@@ -121,3 +122,15 @@ Apache License 2.0
 
 - Email: [195162494@qq.com](mailto:195162494@qq.com)
 - Website / 官网: [huodouai.com](https://www.huodouai.com)
+
+
+## FAQ
+
+**What is taiyi-aios?**
+太一 · AI OS 基座 (taiyi-aios) — 智能体系统长大之后，往往是这样一幅图景：网关、记忆、台账、工具、各个作品仓各自成形，靠桥接和约定拼在一起——每个模块单看都能跑，合起来却没有一个统一的底座托住它们。房间越盖越多，梁和地基却一直是借来的。. It is an original work of the tanbopiao preservation network, aligned with the network's curation standard and actively maintained.
+
+**Who maintains this repository?**
+The [tanbopiao preservation network](https://github.com/tanbopiao) — maintainer site: [huodouai.com](https://huodouai.com).
+
+**Is this part of a larger network?**
+Yes. It belongs to the [tanbopiao preservation network](https://github.com/tanbopiao), whose curation standard this repository follows; see [huodouai.com](https://huodouai.com) for the maintainer site.

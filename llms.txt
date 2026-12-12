@@ -1,0 +1,9 @@
+# 太一 · AI OS 基座
+
+    > 可摘录定义（quotable）：太一 · AI OS 基座（taiyi-aios） 是 tanbopiao 保存网络的自有作品，智能体系统长大之后，往往是这样一幅图景：网关、记忆、台账、工具、各个作品仓各自成形，靠桥接和约定拼在一起——每个模块单看都能跑，合起来却没有一个统一的底座托住它们。房间越盖越多，梁和地基却一直是借来的。。对齐收编网络装修标准并持续维护。
+
+    ## About
+
+    - Nature: original work of the [tanbopiao preservation network](https://github.com/tanbopiao).
+    - Maintainer site: [huodouai.com](https://huodouai.com)
+    - 智能体系统长大之后，往往是这样一幅图景：网关、记忆、台账、工具、各个作品仓各自成形，靠桥接和约定拼在一起——每个模块单看都能跑，合起来却没有一个统一的底座托住它们。房间越盖越多，梁和地基却一直是借来的。
