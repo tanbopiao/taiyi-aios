@@ -1,0 +1,30 @@
+{
+  "batch_id": "SEED-BATCH-METACON-002",
+  "source": {
+    "kind": "internal-assessment",
+    "repo": "tanbopiao/taiyi-aios",
+    "report": "META.BOOT.ANCHOR-FIRST v1.0 + truth-db/anchor.py 实测",
+    "snapshot": "2026-12-04",
+    "method": "13步闸门实测（5拒1过）+ 篡改账本致票失效验证 + 回滚恢复验证 + fail-open缺陷复现与修复"
+  },
+  "entries": [
+    {
+      "seed_id": "SEED-METACON-007",
+      "domain": "trust_governance",
+      "kind": "rule",
+      "title": "锚定优先：先验身份再读记忆",
+      "confidence": "high",
+      "status": "pending-inservice-2026-12-04",
+      "evidence": "truth-db/anchor.py boot/bind/preflight/submit 五命令实跑；实测：未锚定交活被拒、缺确权符号被拒、角色未锁档被拒、母版未归档被拒、母版哈希不符被拒、全要素放行；改动账本（插入FAKE999）后 preflight=BLOCKED 且持旧票 submit=REJECT，回滚后恢复PASS；缺陷复现两例：注入代码落入 docstring 致门禁完全未执行；原实现 except ImportError: pass 属 fail-open，篡改启动卡后采集脚本仍正常执行，改为 fail-closed 后 exit=9",
+      "statement": "任何 AI 会话、脚本或节点的第一个动作必须是锚定校验，先于读取记忆、产出与部署：向账本申领契约，契约钉死签发时刻的账本指纹与规则指纹；账本或规则任一变动即令全部在效契约失效，失效后必须重新签发新契约，不得以旧契约重新绑定（等同于自发假证）；未通过锚定的产出不得登记入账本，未登记入账本的产出视为未发生，不得进入下游流程。锚定校验必须 fail-closed：校验模块不可用、指纹不符或超时一律拒绝执行，不得以任何理由放行。",
+      "source": {
+        "kind": "internal-assessment",
+        "repo": "tanbopiao/taiyi-aios",
+        "report": "META.BOOT.ANCHOR-FIRST v1.0 + truth-db/anchor.py 实测",
+        "snapshot": "2026-12-04",
+        "method": "13步闸门实测（5拒1过）+ 篡改账本致票失效验证 + 回滚恢复验证 + fail-open缺陷复现与修复"
+      },
+      "statement_hash": "f7cbdadc3ced68ed14fd02cfcc20dfe4b29927b68c8e92d16019354b6b83da2b"
+    }
+  ]
+}

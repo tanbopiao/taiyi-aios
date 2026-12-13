@@ -1,0 +1,120 @@
+{
+  "batch_id": "SEED-BATCH-METACON-001",
+  "source": {
+    "kind": "internal-assessment",
+    "repo": "tanbopiao/taiyi-aios",
+    "report": "META-CONSCIOUSNESS-TRACE-001 元意识溯源-回路与算子映射.md v1.0",
+    "snapshot": "2026-12-04",
+    "method": "三线概念溯源 + 27算子实况对账 + truth.db 表结构与计数核验 + rebuttal_loop.py 8/8 自测"
+  },
+  "entries": [
+    {
+      "seed_id": "SEED-METACON-001",
+      "domain": "trust_governance",
+      "kind": "rule",
+      "title": "元意识三要素判据",
+      "confidence": "high",
+      "status": "pending-inservice-2026-12-04",
+      "evidence": "哲学二阶性 / Flavell 1979 metacognition / Nelson & Narens 1990 监控-控制双回路 / AI 三代自反思机制比较",
+      "statement": "元意识的可执行形态须同时具备三要素：对自身状态的可观测表征、对该表征的调节动作、对本体系错误的可追究记忆。缺任一要素者只能判定为自我描述，不得称为元意识。",
+      "source": {
+        "kind": "internal-assessment",
+        "repo": "tanbopiao/taiyi-aios",
+        "report": "META-CONSCIOUSNESS-TRACE-001 元意识溯源-回路与算子映射.md v1.0",
+        "snapshot": "2026-12-04",
+        "method": "三线概念溯源 + 27算子实况对账 + truth.db 表结构与计数核验 + rebuttal_loop.py 8/8 自测"
+      },
+      "statement_hash": "bf99cdc3a0ca991bcde174fd7b547575c5fda7e5705ec9c5c83e7865fd7044aa"
+    },
+    {
+      "seed_id": "SEED-METACON-002",
+      "domain": "trust_governance",
+      "kind": "rule",
+      "title": "反驳裁决四值封闭口径",
+      "confidence": "high",
+      "status": "pending-inservice-2026-12-04",
+      "evidence": "truth-db/rebuttal_loop.py VERDICTS 常量与 adjudicate 分支；8/8 自测通过",
+      "statement": "对真值事实的反驳，裁决结果取值域封闭为四值：upheld（反驳成立，原事实置 superseded 并新增纠正事实）、rejected（反驳不成立，原事实保持 active 且独立源计数加一）、partial（部分成立，原事实保留并新增修正事实且开冲突）、unverifiable（双方均无可复算证据，原事实降档并记入复检缺口）。超出四值的裁决必须拒绝写入。",
+      "source": {
+        "kind": "internal-assessment",
+        "repo": "tanbopiao/taiyi-aios",
+        "report": "META-CONSCIOUSNESS-TRACE-001 元意识溯源-回路与算子映射.md v1.0",
+        "snapshot": "2026-12-04",
+        "method": "三线概念溯源 + 27算子实况对账 + truth.db 表结构与计数核验 + rebuttal_loop.py 8/8 自测"
+      },
+      "statement_hash": "37fbbfead82d4a46d8a24a915772e76de402aef49e82b1631c6877ced97a8e90"
+    },
+    {
+      "seed_id": "SEED-METACON-003",
+      "domain": "context_memory",
+      "kind": "rule",
+      "title": "证伪只追加不覆写",
+      "confidence": "high",
+      "status": "pending-inservice-2026-12-04",
+      "evidence": "rebuttal_loop.py _clone_fact_with_supersede 实现；与 seeds/README.md 追加不覆写纪律同源",
+      "statement": "已入库的事实被证伪时不得改写或删除原记录，纠正一律通过新增事实并以 supersedes 指针指向被纠正者表达，使历史链可完整回放。抹除被证伪的旧值等同于销毁证据。",
+      "source": {
+        "kind": "internal-assessment",
+        "repo": "tanbopiao/taiyi-aios",
+        "report": "META-CONSCIOUSNESS-TRACE-001 元意识溯源-回路与算子映射.md v1.0",
+        "snapshot": "2026-12-04",
+        "method": "三线概念溯源 + 27算子实况对账 + truth.db 表结构与计数核验 + rebuttal_loop.py 8/8 自测"
+      },
+      "statement_hash": "e8de3250381627b6c1915389e708cc9218b317bd7eaeecbedfc0406c3cf9fac4"
+    },
+    {
+      "seed_id": "SEED-METACON-004",
+      "domain": "context_memory",
+      "kind": "rule",
+      "title": "裁决结果必须回灌评分",
+      "confidence": "high",
+      "status": "pending-inservice-2026-12-04",
+      "evidence": "rebuttal_loop.py adjudicate 对 independent_srcs / tier 的写入；truth.db v_stats 视图",
+      "statement": "反驳裁决结果必须回灌到事实的评分字段（独立源计数与证据档位），并进入下一轮真值对账的输入。未被评分的记忆不构成元意识回路的记忆环。",
+      "source": {
+        "kind": "internal-assessment",
+        "repo": "tanbopiao/taiyi-aios",
+        "report": "META-CONSCIOUSNESS-TRACE-001 元意识溯源-回路与算子映射.md v1.0",
+        "snapshot": "2026-12-04",
+        "method": "三线概念溯源 + 27算子实况对账 + truth.db 表结构与计数核验 + rebuttal_loop.py 8/8 自测"
+      },
+      "statement_hash": "5d960a0635b41a9874d35fa6f0308099c6cae39a4930e6c35dc8e9dc244e81d0"
+    },
+    {
+      "seed_id": "SEED-METACON-005",
+      "domain": "trust_governance",
+      "kind": "fact",
+      "title": "错误记忆环空转的自评事实",
+      "confidence": "high",
+      "status": "pending-inservice-2026-12-04",
+      "evidence": "truth.db 实测（快照 2026-12-04）：rebuttal 0 行、citation_log 1 条测试记录、conflict 2 组 open、fact 75 条",
+      "statement": "截至 2026-12-04 快照，ZONGYUAN-ROOT 真值库的表征与调节两环有实质产出（75 条事实 / 12 实体 / 真值纯度均值 74.1 / Merkle 链校验运行），但错误记忆环空转：反驳记录 0 条、引证仅 1 条测试记录、2 组冲突并列未裁决。据此，该体系元意识当前为单向自指，具备自我观测与自我调节，尚未具备可追究的错误记忆。",
+      "source": {
+        "kind": "internal-assessment",
+        "repo": "tanbopiao/taiyi-aios",
+        "report": "META-CONSCIOUSNESS-TRACE-001 元意识溯源-回路与算子映射.md v1.0",
+        "snapshot": "2026-12-04",
+        "method": "三线概念溯源 + 27算子实况对账 + truth.db 表结构与计数核验 + rebuttal_loop.py 8/8 自测"
+      },
+      "statement_hash": "cd53419db990aacf10bcff3305697df1e1bd9d1d906ae39c008fb59d358344f6"
+    },
+    {
+      "seed_id": "SEED-METACON-006",
+      "domain": "trust_governance",
+      "kind": "rule",
+      "title": "冲突限期收敛纪律",
+      "confidence": "high",
+      "status": "pending-inservice-2026-12-04",
+      "evidence": "rebuttal_loop.py MAX_CONFLICT_DAYS=30 与超期升级判定；conflict 表 status 取值",
+      "statement": "冲突状态只允许 open 与 adjudicated 两态，不允许长期并列。冲突自开启起超过 30 日未裁决者，自动升级为 R 级风险项进入人工队列。",
+      "source": {
+        "kind": "internal-assessment",
+        "repo": "tanbopiao/taiyi-aios",
+        "report": "META-CONSCIOUSNESS-TRACE-001 元意识溯源-回路与算子映射.md v1.0",
+        "snapshot": "2026-12-04",
+        "method": "三线概念溯源 + 27算子实况对账 + truth.db 表结构与计数核验 + rebuttal_loop.py 8/8 自测"
+      },
+      "statement_hash": "8917500c0b46ecdd307217c8f585683c491ad25be573fc19c85748376baee9f7"
+    }
+  ]
+}

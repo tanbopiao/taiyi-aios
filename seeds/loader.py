@@ -13,6 +13,7 @@ import os
 from domains import registry as manifest_registry
 
 DEFAULT_REGISTRY = os.path.join(os.path.dirname(__file__), "registry.json")
+DEFAULT_BATCH_DIR = os.path.join(os.path.dirname(__file__), "batches")
 
 KINDS = frozenset({"fact", "rule"})
 CONFIDENCE = frozenset({"high", "medium", "low"})
@@ -74,10 +75,35 @@ class SeedRegistry:
         return problems
 
 
-def load_registry(path: str = None) -> SeedRegistry:
+def load_batch_files(batch_dir: str = None) -> list:
+    """读取 batches/*.json 的独立批次文件，按文件名排序返回。
+
+    独立批次让新增种子只动一个小文件，不必重写整份 registry.json；
+    合并时以 batch_id 去重，registry.json 内的批次优先。
+    """
+    d = batch_dir or DEFAULT_BATCH_DIR
+    if not os.path.isdir(d):
+        return []
+    out = []
+    for name in sorted(os.listdir(d)):
+        if not name.endswith(".json"):
+            continue
+        with open(os.path.join(d, name), "r", encoding="utf-8") as f:
+            batch = json.load(f)
+        if isinstance(batch, dict) and "batch_id" in batch and "entries" in batch:
+            out.append(batch)
+    return out
+
+
+def load_registry(path: str = None, batch_dir: str = None) -> SeedRegistry:
     path = path or DEFAULT_REGISTRY
     with open(path, "r", encoding="utf-8") as f:
         data = json.load(f)
+    known = {b.get("batch_id") for b in data.get("batches", [])}
+    for batch in load_batch_files(batch_dir):
+        if batch["batch_id"] not in known:
+            data.setdefault("batches", []).append(batch)
+            known.add(batch["batch_id"])
     reg = SeedRegistry(data)
     problems = reg.verify()
     if problems:
