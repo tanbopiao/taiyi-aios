@@ -1,6 +1,9 @@
 """执行管控域（v0.3）：重试/超时 + 批量执行 + 异常介入路径。
-目标档位 L3——自治执行，异常触发介入：失败率过阈即熔断，人工复位后恢复。"""
+目标档位 L3——自治执行，异常触发介入：失败率过阈即熔断，人工复位后恢复。
+入口自净：run/run_batch 收到输入先过共享净化，不信任调用方。"""
 import time
+
+from governance.sanitize import entry_guard
 
 
 class AnomalyInterventionRequired(RuntimeError):
@@ -59,12 +62,14 @@ class Executor:
             raise AnomalyInterventionRequired(self.intervention["reason"])
 
     # —— 对外 ——
+    @entry_guard
     def run(self, task: dict) -> dict:
         self._guard()
         r = self._run_one(task)
         self._observe(bool(r.get("ok")))
         return r
 
+    @entry_guard
     def run_batch(self, tasks: list) -> dict:
         """规模化运行：逐任务执行，单任务异常不拖垮整批。"""
         self._guard()

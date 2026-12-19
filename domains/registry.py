@@ -1,6 +1,9 @@
-"""能力域注册表：12 域的唯一事实来源，档位与证据以 manifest 为准。"""
+"""能力域注册表：12 域的唯一事实来源，档位与证据以 manifest 为准。
+入口自净：register 收到输入先过共享净化，不信任调用方。"""
 import json
 import os
+
+from governance.sanitize import entry_guard
 
 DEFAULT_MANIFEST = os.path.join(os.path.dirname(__file__), "manifest.json")
 
@@ -30,6 +33,7 @@ def load(path: str = None) -> Manifest:
 _IMPL = {}
 
 
+@entry_guard
 def register(domain_id: str, impl):
     _IMPL[domain_id] = impl
 

@@ -1,5 +1,8 @@
-"""任务接入：令牌桶限幅的 intake，超限拒绝。"""
+"""任务接入：令牌桶限幅的 intake，超限拒绝。
+入口自净：run(task) 收到输入先过共享净化，不信任调用方。"""
 import time
+
+from governance.sanitize import entry_guard
 
 
 class Intake:
@@ -17,3 +20,9 @@ class Intake:
             self.tokens -= 1
             return True
         return False
+
+    @entry_guard
+    def run(self, task: dict) -> dict:
+        """统一域入口：先净化再限幅，超限拒绝。"""
+        ok = self.allow()
+        return {"ok": ok, "output": "accepted" if ok else "rate limited"}

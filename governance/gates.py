@@ -1,12 +1,8 @@
 """五关闸门：校验 → 净化 → 授权 → 限幅 → 审计。
-自治动作受闸门约束，越界自动拦截。"""
-import json
-
+自治动作受闸门约束，越界自动拦截。净化规则统一走 governance.sanitize。"""
 from governance import permissions as perm
-
-
-class GateRejected(Exception):
-    pass
+from governance.errors import GateRejected  # noqa: F401  向后兼容导出
+from governance.sanitize import sanitize_payload
 
 
 class FiveGates:
@@ -29,10 +25,7 @@ class FiveGates:
             raise GateRejected("validate: task must be dict with id/action")
 
     def _gate_sanitize(self, task):
-        blob = json.dumps(task, ensure_ascii=False)
-        for banned in ("rm -rf", "DROP TABLE", "<script>"):
-            if banned in blob:
-                raise GateRejected(f"sanitize: banned pattern {banned!r}")
+        sanitize_payload(task)
 
     def _gate_quota(self, task):
         if not self.quota(task):

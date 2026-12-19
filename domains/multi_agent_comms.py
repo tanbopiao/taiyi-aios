@@ -1,8 +1,11 @@
 """多体通信域（v0.3）：消息信封 + 握手协议。
-目标档位 L2——信封完整性可校验，握手会话可追溯。"""
+目标档位 L2——信封完整性可校验，握手会话可追溯。
+入口自净：信封构造与握手入口收到输入先过共享净化，不信任调用方。"""
 import hashlib
 import json
 import time
+
+from governance.sanitize import entry_guard
 
 _HELLO = "HELLO"
 _HELLO_ACK = "HELLO_ACK"
@@ -32,6 +35,7 @@ class Envelope:
         self.integrity = integrity
 
     @classmethod
+    @entry_guard
     def make(cls, sender: str, recipient: str, msg_type: str, payload,
              nonce: str = None) -> "Envelope":
         if not sender or not recipient or not msg_type:
@@ -63,6 +67,7 @@ class Handshake:
     def __init__(self):
         self._sessions = {}
 
+    @entry_guard
     def open(self, session_id: str, peer: str, capabilities: list) -> dict:
         if not session_id or session_id in self._sessions:
             raise ValueError(f"invalid or duplicate session: {session_id!r}")
@@ -73,6 +78,7 @@ class Handshake:
         }
         return {"session": session_id, "state": "hello_sent", "envelope": hello.msg}
 
+    @entry_guard
     def accept(self, session_id: str, capabilities: list) -> dict:
         s = self._sessions.get(session_id)
         if not s or s["state"] != "hello_sent":
@@ -85,6 +91,7 @@ class Handshake:
     def session(self, session_id: str) -> dict:
         return dict(self._sessions.get(session_id, {}))
 
+    @entry_guard
     def run(self, task: dict) -> dict:
         action = task.get("action", "open")
         if action == "accept":

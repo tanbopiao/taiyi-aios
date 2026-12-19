@@ -1,6 +1,9 @@
 """任务规划域（v0.2）：DAG 任务拆解与依赖排序。
-目标档位 L2——关键决策标记人工拍板，规划结果不自动执行。"""
+目标档位 L2——关键决策标记人工拍板，规划结果不自动执行。
+入口自净：decompose/run 收到输入先过共享净化，不信任调用方。"""
 from collections import deque
+
+from governance.sanitize import entry_guard
 
 
 class CyclicDependencyError(ValueError):
@@ -18,6 +21,7 @@ class Planner:
     def __init__(self):
         self._tasks = {}
 
+    @entry_guard
     def decompose(self, goal: str, tasks: list) -> dict:
         if not goal or not isinstance(goal, str):
             raise ValueError("goal must be a non-empty string")
@@ -62,6 +66,7 @@ class Planner:
     def key_decisions(self) -> list:
         return [t["id"] for t in self._tasks.values() if t["key_decision"]]
 
+    @entry_guard
     def run(self, task: dict) -> dict:
         """域入口：action=plan 执行拆解；action=decisions 列关键决策。"""
         action = task.get("action", "plan")
